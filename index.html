@@ -1796,11 +1796,17 @@
         ${renderSmartCoachCard()}
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
-          <button class="btn-sm" style="padding:11px 10px;background:var(--red-light);color:var(--red-primary);border:1px solid var(--red-border);font-weight:700;" onclick="startMistakeQuiz()">
+          <button class="btn-sm" style="padding:12px 10px;background:var(--red-light);color:var(--red-primary);border:1px solid var(--red-border);font-weight:700;font-size:13.5px;" onclick="startMistakeQuiz()">
             🎯 Ôn câu hay sai (${Object.values(state.mistakes).filter(m => m.wrong > 0).length})
           </button>
-          <button class="btn-sm" style="padding:11px 10px;background:var(--surface);color:var(--text-main);border:1px solid var(--border);font-weight:700;" onclick="openFlashcardModal()">
-            🔍 Tra cứu &amp; Flashcard
+          <button class="btn-sm" style="padding:12px 10px;background:var(--surface);color:var(--text-main);border:1px solid var(--border);font-weight:700;font-size:13.5px;" onclick="openFlashcardModal()">
+            🔍 Flashcard Pro
+          </button>
+          <button class="btn-sm" style="padding:12px 10px;background:#FFFBEB;color:#92400E;border:1px solid #FDE68A;font-weight:700;font-size:13.5px;" onclick="switchTab('patterns')">
+            ⚡ Mẹo &amp; Học thuộc
+          </button>
+          <button class="btn-sm" style="padding:12px 10px;background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE;font-weight:700;font-size:13.5px;" onclick="switchTab('reader')">
+            📖 Toàn văn NQ XIV
           </button>
         </div>
 
@@ -2139,7 +2145,36 @@
     function renderPatternsTab() {
       return `
         <div class="card" style="background:linear-gradient(135deg,#FEF2F2,#FFFBEB);border-color:#FECACA;">
-          <div style="font-weight:800;font-size:14.5px;color:#991B1B;margin-bottom:4px;">
+          <div style="font-weight:800;font-size:16px;color:#991B1B;margin-bottom:4px;">
+            🧠 Hướng dẫn học thuộc nhanh (Chạm để kiểm tra trí nhớ)
+          </div>
+          <div style="font-size:13.5px;color:#4B5563;line-height:1.45;margin-bottom:10px;">
+            Chạm vào từng ô mờ bên dưới để tự nhẩm trước rồi mở đáp án — phương pháp <strong>Active Recall</strong> giúp nhớ số liệu Nghị quyết XIV gấp 3 lần.
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            ${[
+              ['GDP 2026–2030', 'Từ 10%/năm trở lên'],
+              ['GDP/người 2030', 'Khoảng 8.500 USD'],
+              ['CN chế biến / KTS', '28% / 30% GDP'],
+              ['Đóng góp TFP', 'Trên 55%'],
+              ['Năng suất LĐ', 'Khoảng 8,5%/năm'],
+              ['Chỉ số HDI 2030', 'Khoảng 0,8'],
+              ['Tuổi thọ TB', '75,5 tuổi (khỏe ≥68)'],
+              ['Che phủ rừng', 'Duy trì 42%'],
+              ['BCH TW khóa XIV', '200 (180 CT + 20 DK)'],
+              ['Mục tiêu 2030/2045', 'TB cao / Thu nhập cao']
+            ].map(([k, v]) => `
+              <div onclick="this.classList.toggle('revealed')" style="background:#FFF;border:1px solid #FDE68A;border-radius:10px;padding:9px;cursor:pointer;">
+                <div style="font-size:12px;color:#6B7280;font-weight:700;">${k}</div>
+                <div style="font-size:14px;font-weight:800;color:#B91C1C;margin-top:3px;filter:blur(5px);transition:filter 0.15s;" class="recall-val">${v}</div>
+              </div>
+            `).join('')}
+          </div>
+          <style>.revealed .recall-val { filter: none !important; }</style>
+        </div>
+
+        <div class="card" style="background:linear-gradient(135deg,#FEF2F2,#FFFBEB);border-color:#FECACA;">
+          <div style="font-weight:800;font-size:15.5px;color:#991B1B;margin-bottom:4px;">
             Hệ thống hóa Pattern làm bài Nghị quyết XIV
           </div>
           <div style="font-size:12.5px;color:#4B5563;line-height:1.45;">
@@ -2174,7 +2209,53 @@
         .filter(item => item.wrong > 0)
         .sort((a, b) => b.wrong - a.wrong);
 
+      const practicedCount = Object.keys(state.mistakes).length;
+      const coveragePct = state.questions.length ? Math.round((practicedCount / state.questions.length) * 100) : 0;
+      const avgPct = totalAttempts ? Math.round(state.history.reduce((s, h) => s + parseFloat(h.percent), 0) / totalAttempts) : 0;
+      const readiness = Math.min(100, Math.round(coveragePct * 0.4 + avgPct * 0.6));
+      const topics = [...new Set(state.questions.map(q => q.topic))];
+
       return `
+        <div class="card" style="border-color:#BFDBFE;background:linear-gradient(135deg,#EFF6FF,#F0FDF4);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong style="font-size:15px;color:#1E3A8A;">📈 Chỉ số sẵn sàng dự thi</strong>
+            <span style="font-size:20px;font-weight:900;color:${readiness>=80?'#15803D':(readiness>=50?'#D97706':'#B91C1C')};">${readiness}%</span>
+          </div>
+          <div style="height:8px;background:#E2E8F0;border-radius:999px;overflow:hidden;margin-bottom:8px;">
+            <div style="height:100%;width:${readiness}%;background:linear-gradient(90deg,#2563EB,#16A34A);"></div>
+          </div>
+          <div style="font-size:13px;color:#334155;">
+            Độ phủ kho đề: <strong>${practicedCount}/${state.questions.length} câu (${coveragePct}%)</strong> • Điểm TB: <strong>${avgPct}%</strong>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title"><span>Bản đồ năng lực theo 6 chuyên đề</span></div>
+          ${topics.map(tp => {
+            const qs = state.questions.filter(q => q.topic === tp);
+            let tTotal = 0, tWrong = 0;
+            qs.forEach(q => {
+              const m = state.mistakes[q.id];
+              if (m) { tTotal += m.total; tWrong += m.wrong; }
+            });
+            const acc = tTotal ? Math.round(((tTotal - tWrong) / tTotal) * 100) : 0;
+            const color = !tTotal ? '#94A3B8' : (acc >= 80 ? '#16A34A' : (acc >= 50 ? '#F59E0B' : '#DC2626'));
+            const safeTp = tp.replace(/'/g, "\\'");
+            return `
+              <div style="margin-bottom:10px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:4px;gap:6px;">
+                  <span style="font-weight:600;flex:1;">${escapeHtml(tp)}</span>
+                  <span style="font-weight:800;color:${color};">${tTotal ? acc + '%' : 'Chưa thi'}</span>
+                  <button class="btn-sm" style="background:var(--bg-app);font-size:11.5px;padding:3px 8px;" onclick="startQuiz('${safeTp}')">Luyện</button>
+                </div>
+                <div style="height:6px;background:var(--bg-app);border-radius:999px;overflow:hidden;">
+                  <div style="height:100%;width:${tTotal ? acc : 0}%;background:${color};"></div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
         <div class="card">
           <div class="section-title">
             <span>Phổ điểm & Xếp loại (${totalAttempts} lượt thi)</span>
@@ -2595,34 +2676,74 @@ function getOrCreateSheet_(folder, name) {
       if (modal) modal.classList.remove('open');
     }
 
+    function toggleFlashcardMastered(id, ev) {
+      if (ev) ev.stopPropagation();
+      const mastered = JSON.parse(localStorage.getItem('nq14_fc_mastered') || '[]');
+      const idx = mastered.indexOf(id);
+      if (idx >= 0) mastered.splice(idx, 1);
+      else mastered.push(id);
+      localStorage.setItem('nq14_fc_mastered', JSON.stringify(mastered));
+      renderFlashcardList();
+    }
+
     function renderFlashcardList() {
       const container = document.getElementById('flashcardList');
       const inp = document.getElementById('flashcardSearchInp');
       if (!container) return;
       const kw = (inp ? inp.value : '').trim().toLowerCase();
+      const mastered = JSON.parse(localStorage.getItem('nq14_fc_mastered') || '[]');
+      const onlyUnmastered = state.fcOnlyUnmastered || false;
+      const fcTopic = state.fcTopic || 'ALL';
+      const topics = [...new Set(state.questions.map(q => q.topic))];
+
       const list = state.questions.filter(q => {
+        if (fcTopic !== 'ALL' && q.topic !== fcTopic) return false;
+        if (onlyUnmastered && mastered.includes(q.id)) return false;
         if (!kw) return true;
         return q.q.toLowerCase().includes(kw) ||
           (q.topic || '').toLowerCase().includes(kw) ||
           q.opts.some(o => o.toLowerCase().includes(kw));
-      }).slice(0, 40);
+      }).slice(0, 50);
+
+      const headerHtml = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;font-size:12.5px;">
+          <span>Đã thuộc: <strong style="color:#16A34A;">${mastered.length}/${state.questions.length}</strong> thẻ</span>
+          <button class="btn-sm" style="background:${onlyUnmastered ? '#B91C1C' : 'var(--bg-app)'};color:${onlyUnmastered ? '#FFF' : 'var(--text-main)'};"
+            onclick="state.fcOnlyUnmastered=!state.fcOnlyUnmastered;renderFlashcardList();">
+            ${onlyUnmastered ? '✓ Chỉ thẻ chưa thuộc' : 'Lọc chưa thuộc'}
+          </button>
+        </div>
+        <select class="form-control" style="margin-bottom:10px;padding:7px 10px;font-size:13px;" onchange="state.fcTopic=this.value;renderFlashcardList();">
+          <option value="ALL" ${fcTopic==='ALL'?'selected':''}>Tất cả 6 chuyên đề</option>
+          ${topics.map(t => `<option value="${escapeHtml(t)}" ${fcTopic===t?'selected':''}>${escapeHtml(t)}</option>`).join('')}
+        </select>
+      `;
 
       if (!list.length) {
-        container.innerHTML = '<div style="text-align:center;color:var(--text-muted);padding:20px;font-size:13px;">Không tìm thấy câu hỏi phù hợp.</div>';
+        container.innerHTML = headerHtml + '<div style="text-align:center;color:var(--text-muted);padding:20px;font-size:14px;">Không tìm thấy thẻ Flashcard phù hợp.</div>';
         return;
       }
 
-      container.innerHTML = list.map(q => `
-        <div class="flashcard-item" onclick="this.classList.toggle('flipped')">
-          <div style="font-size:11px;color:var(--red-primary);font-weight:700;margin-bottom:4px;">#${escapeHtml(q.id)} • ${escapeHtml(q.topic)}</div>
-          <div style="font-size:13px;font-weight:600;line-height:1.45;">${escapeHtml(q.q)}</div>
-          <div style="font-size:11px;color:var(--text-muted);margin-top:6px;">Chạm để lật xem đáp án &amp; giải thích</div>
-          <div class="flashcard-answer">
+      container.innerHTML = headerHtml + list.map(q => {
+        const isDone = mastered.includes(q.id);
+        return `
+        <div class="flashcard-item" style="${isDone ? 'border-color:#86EFAC;' : ''}" onclick="this.classList.toggle('flipped')">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+            <span style="font-size:12px;color:var(--red-primary);font-weight:700;">#${escapeHtml(q.id)} • ${escapeHtml(q.topic)}</span>
+            <button class="btn-sm" style="background:${isDone ? '#16A34A' : 'var(--bg-app)'};color:${isDone ? '#FFF' : 'var(--text-sub)'};font-size:11.5px;padding:3px 8px;"
+              onclick="toggleFlashcardMastered(${Number(q.id)}, event)">
+              ${isDone ? '✓ Đã thuộc' : 'Đánh dấu thuộc'}
+            </button>
+          </div>
+          <div style="font-size:15px;font-weight:700;line-height:1.45;">${escapeHtml(q.q)}</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:6px;">Chạm để lật xem đáp án &amp; giải thích</div>
+          <div class="flashcard-answer" style="font-size:14px;">
             <div><strong>Đáp án đúng:</strong> ${escapeHtml(q.opts[q.ans])}</div>
-            ${q.exp && q.exp[q.ans] ? `<div style="margin-top:4px;color:var(--text-sub);">${escapeHtml(q.exp[q.ans])}</div>` : ''}
+            ${q.exp && q.exp[q.ans] ? `<div style="margin-top:5px;color:var(--text-sub);">${escapeHtml(q.exp[q.ans])}</div>` : ''}
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function changeAdminPassword() {
