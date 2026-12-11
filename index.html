@@ -84,12 +84,12 @@
     }
     .flashcard-item.flipped .flashcard-answer { display: block; }
 
-    body.font-lg .q-text { font-size: 16.5px !important; line-height: 1.55 !important; }
-    body.font-lg .opt-btn { font-size: 14.5px !important; }
-    body.font-lg .exp-item { font-size: 13.5px !important; }
-    body.font-xl .q-text { font-size: 18.5px !important; line-height: 1.6 !important; }
-    body.font-xl .opt-btn { font-size: 16px !important; }
-    body.font-xl .exp-item { font-size: 14.5px !important; }
+    body.font-lg .q-text { font-size: 19.5px !important; line-height: 1.55 !important; }
+    body.font-lg .opt-btn { font-size: 17px !important; }
+    body.font-lg .exp-item { font-size: 16px !important; }
+    body.font-xl .q-text { font-size: 22px !important; line-height: 1.6 !important; }
+    body.font-xl .opt-btn { font-size: 18.5px !important; }
+    body.font-xl .exp-item { font-size: 17.5px !important; }
 
     .coach-card {
       background: linear-gradient(135deg, #EFF6FF 0%, #F0FDF4 100%);
@@ -136,6 +136,105 @@
       display: flex;
       justify-content: center;
       min-height: 100vh;
+      font-size: 15.5px;
+      line-height: 1.5;
+    }
+
+    .q-text { font-size: 17.5px !important; line-height: 1.55 !important; font-weight: 700; }
+    .opt-btn { font-size: 15.5px !important; line-height: 1.45 !important; padding: 13px 14px !important; }
+    .exp-item { font-size: 14.5px !important; line-height: 1.5 !important; }
+    .section-title { font-size: 16px !important; }
+    .form-control { font-size: 15px !important; }
+    .btn-primary { font-size: 15.5px !important; padding: 13px 16px !important; }
+    .nav-item span { font-size: 11px !important; }
+
+    /* Underline tabs giống app Hệ thống Thông tin Tuyên giáo */
+    .tg-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .tg-tab {
+      background: none;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      padding: 10px 10px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .tg-tab.active {
+      color: #C81018;
+      border-bottom-color: #C81018;
+      font-weight: 700;
+    }
+    .tg-search-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tg-search-pill {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: #F3F4F6;
+      border-radius: 999px;
+      padding: 8px 14px;
+      gap: 8px;
+    }
+    body.dark-mode .tg-search-pill { background: #0F172A; }
+    .tg-search-pill input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: 14.5px;
+      color: var(--text-main);
+    }
+    .media-pill-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+    }
+    .media-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .media-pill.active {
+      background: #B91C1C;
+      color: #FFF;
+      border-color: #B91C1C;
+    }
+    .tg-hero-news {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin-bottom: 14px;
+    }
+    .tg-hero-news-img {
+      height: 150px;
+      background: linear-gradient(135deg, #991B1B 0%, #DC2626 55%, #F59E0B 100%);
+      color: #FFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 14px;
+      font-weight: 800;
+      font-size: 16px;
     }
 
     .app-shell {
@@ -927,7 +1026,7 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
         </button>
       </div>
-      <div id="headerTitle" class="header-title">Nghị quyết Đại hội XIV</div>
+      <div id="headerTitle" class="header-title" style="font-size:15px;letter-spacing:0.2px;">HỆ THỐNG THÔNG TIN TUYÊN GIÁO</div>
       <div class="header-right">
         <button id="btnFontScale" class="btn-icon-header" onclick="cycleFontScale()" title="Đổi cỡ chữ (Chuẩn / Lớn / Rất lớn)" aria-label="Cỡ chữ" style="width:30px;height:30px;font-size:11px;font-weight:800;">A+</button>
         <button id="btnDarkMode" class="btn-icon-header" onclick="toggleDarkMode()" title="Bật/tắt chế độ tối" aria-label="Chế độ tối" style="width:30px;height:30px;font-size:14px;">🌙</button>
@@ -943,16 +1042,16 @@
 
     <nav id="bottomNav" class="bottom-nav">
       <button class="nav-item active" data-tab="home" onclick="switchTab('home')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
-        <span>Luyện thi</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        <span>Trang chủ</span>
       </button>
-      <button class="nav-item" data-tab="reader" onclick="switchTab('reader')">
+      <button class="nav-item" data-tab="news" onclick="state.portalSubTab='news';switchTab('portal')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-        <span>Văn kiện</span>
+        <span>Tin tức</span>
       </button>
-      <button class="nav-item" data-tab="patterns" onclick="switchTab('patterns')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-        <span>Pattern</span>
+      <button class="nav-item" data-tab="media" onclick="state.portalSubTab='media';switchTab('portal')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+        <span>Đa ph.tiện</span>
       </button>
       <button class="nav-item" data-tab="mistakes" onclick="switchTab('mistakes')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
@@ -2740,23 +2839,38 @@ function getOrCreateSheet_(folder, name) {
         </div>
 
         ${state.portalSubTab === 'news' ? `
-          <div style="display:flex;gap:6px;margin-bottom:10px;overflow-x:auto;">
-            <button class="chip-btn ${state.newsCat==='all'?'selected':''}" onclick="state.newsCat='all';render();">Tất cả</button>
-            <button class="chip-btn ${state.newsCat==='diemtin'?'selected':''}" onclick="state.newsCat='diemtin';render();">Điểm tin</button>
-            <button class="chip-btn ${state.newsCat==='chinhsach'?'selected':''}" onclick="state.newsCat='chinhsach';render();">Chủ trương</button>
-            <button class="chip-btn ${state.newsCat==='danhchoban'?'selected':''}" onclick="state.newsCat='danhchoban';render();">Dành cho bạn</button>
+          <div class="tg-tabs">
+            <button class="tg-tab ${state.newsCat==='all' || state.newsCat==='diemtin'?'active':''}" onclick="state.newsCat='diemtin';render();">Điểm tin</button>
+            <button class="tg-tab ${state.newsCat==='chinhsach'?'active':''}" onclick="state.newsCat='chinhsach';render();">Chủ trương chính sách</button>
+            <button class="tg-tab ${state.newsCat==='danhchoban'?'active':''}" onclick="state.newsCat='danhchoban';render();">Dành cho bạn</button>
           </div>
-          <input type="text" class="form-control" value="${escapeHtml(state.newsQuery || '')}"
-            placeholder="🔍 Tìm kiếm tin tức..." oninput="state.newsQuery=this.value;render();" style="margin-bottom:10px;" />
+          <div class="tg-search-bar">
+            <div class="tg-search-pill">
+              <span>🔍</span>
+              <input type="text" value="${escapeHtml(state.newsQuery || '')}"
+                placeholder="Tìm kiếm tin tức" oninput="state.newsQuery=this.value;render();" />
+            </div>
+          </div>
+          <div class="section-title"><span>Tin mới</span><span style="font-size:13px;color:#B91C1C;cursor:pointer;" onclick="state.newsCat='all';state.newsQuery='';render();">Xem tất cả ›</span></div>
+          <div class="tg-hero-news">
+            <div class="tg-hero-news-img">
+              <div style="font-size:12px;opacity:0.9;margin-bottom:4px;">TIN NỔI BẬT • 2026</div>
+              <div>Giao lưu thể thao gắn kết Việt Nam - Lào</div>
+            </div>
+            <div style="padding:12px;font-size:14px;color:var(--text-sub);line-height:1.45;">
+              Giải Giao lưu bóng đá hữu nghị Việt Nam - Lào 2026 quy tụ 12 đội, gần 300 vận động viên tại Vientiane, góp phần tăng cường đoàn kết và hiểu biết giữa hai nước.
+              <div style="font-size:12.5px;color:var(--text-muted);margin-top:6px;">📅 6 phút trước</div>
+            </div>
+          </div>
           ${PORTAL_NEWS.filter(n => (state.newsCat === 'all' || n.cat === state.newsCat) && (!state.newsQuery || n.title.toLowerCase().includes(state.newsQuery.toLowerCase()))).map(n => `
             <div class="news-card">
               <div class="news-thumb">${n.icon}</div>
               <div style="flex:1;">
-                <div style="font-size:13px;font-weight:700;line-height:1.35;">${escapeHtml(n.title)}</div>
-                <div style="font-size:11.5px;color:var(--text-sub);margin-top:3px;">${escapeHtml(n.desc)}</div>
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
-                  <span style="font-size:11px;color:var(--text-muted);">📅 ${escapeHtml(n.time)}</span>
-                  <button class="btn-sm" style="background:var(--bg-app);" onclick="toggleSaveNews(${n.id})">${savedNews.includes(n.id) ? '★ Đã lưu' : '☆ Lưu tin'}</button>
+                <div style="font-size:14.5px;font-weight:700;line-height:1.35;">${escapeHtml(n.title)}</div>
+                <div style="font-size:13px;color:var(--text-sub);margin-top:4px;">${escapeHtml(n.desc)}</div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+                  <span style="font-size:12px;color:var(--text-muted);">📅 ${escapeHtml(n.time)}</span>
+                  <button class="btn-sm" style="background:var(--bg-app);font-size:12px;" onclick="toggleSaveNews(${n.id})">${savedNews.includes(n.id) ? '★ Đã lưu' : '☆ Lưu tin'}</button>
                 </div>
               </div>
             </div>
@@ -2764,27 +2878,32 @@ function getOrCreateSheet_(folder, name) {
         ` : ''}
 
         ${state.portalSubTab === 'media' ? `
-          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px;">
-            <button class="chip-btn ${state.mediaCat==='vtvgo'?'selected':''}" onclick="state.mediaCat='vtvgo';render();">VTVgo</button>
-            <button class="chip-btn ${state.mediaCat==='photo'?'selected':''}" onclick="state.mediaCat='photo';render();">Ảnh</button>
-            <button class="chip-btn ${state.mediaCat==='video'?'selected':''}" onclick="state.mediaCat='video';render();">Video</button>
-            <button class="chip-btn ${state.mediaCat==='podcast'?'selected':''}" onclick="state.mediaCat='podcast';render();">Podcast</button>
+          <div class="media-pill-row">
+            <button class="media-pill ${state.mediaCat==='vtvgo'?'active':''}" onclick="state.mediaCat='vtvgo';render();">📺 VTVgo</button>
+            <button class="media-pill ${state.mediaCat==='photo'?'active':''}" onclick="state.mediaCat='photo';render();">🖼️ Ảnh</button>
+            <button class="media-pill ${state.mediaCat==='video'?'active':''}" onclick="state.mediaCat='video';render();">🎥 Video</button>
+            <button class="media-pill ${state.mediaCat==='podcast'?'active':''}" onclick="state.mediaCat='podcast';render();">🎙️ Podcast</button>
           </div>
           <div class="section-title"><span>KÊNH TRUYỀN HÌNH</span></div>
           <div class="media-channel-row">
             <div class="media-channel-card" onclick="window.open('https://vtvgo.vn/xem-truc-tuyen-kenh-vtv1-1.html','_blank')">
-              <div style="font-size:24px;font-weight:900;color:#B91C1C;">VTV1</div>
-              <div style="font-size:11.5px;color:var(--text-muted);margin-top:4px;">Thời sự &amp; Chính luận</div>
+              <div style="font-size:28px;font-weight:900;color:#B91C1C;">VTV1</div>
+              <div style="font-size:13px;color:var(--text-muted);margin-top:6px;">Thời sự &amp; Chính luận</div>
             </div>
             <div class="media-channel-card" onclick="window.open('https://vtvgo.vn/xem-truc-tuyen-kenh-vtv5-5.html','_blank')">
-              <div style="font-size:24px;font-weight:900;color:#15803D;">VTV5</div>
-              <div style="font-size:11.5px;color:var(--text-muted);margin-top:4px;">Truyền hình Dân tộc</div>
+              <div style="font-size:28px;font-weight:900;color:#15803D;">VTV5</div>
+              <div style="font-size:13px;color:var(--text-muted);margin-top:6px;">Truyền hình Dân tộc</div>
             </div>
           </div>
-          <div class="section-title"><span>TIN CHÍNH TRỊ NỔI BẬT</span></div>
-          <div class="card" style="cursor:pointer;" onclick="switchTab('reader')">
-            <div style="font-size:13.5px;font-weight:700;color:var(--red-primary);">🎥 Toàn văn Nghị quyết Đại hội đại biểu toàn quốc lần thứ XIV</div>
-            <div style="font-size:12px;color:var(--text-sub);margin-top:4px;">Chạm để đọc văn kiện và tra cứu các nội dung cốt lõi của Đại hội XIV.</div>
+          <div class="section-title"><span>TIN CHÍNH TRỊ</span><span>›</span></div>
+          <div class="tg-hero-news" style="cursor:pointer;" onclick="switchTab('reader')">
+            <div class="tg-hero-news-img" style="height:130px;background:linear-gradient(135deg,#1E3A8A 0%,#B91C1C 100%);">
+              <div style="background:#B91C1C;display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;width:fit-content;margin-bottom:6px;">TIN CHÍNH TRỊ • 2026</div>
+              <div>Thúc đẩy triển khai Nghị quyết Đại hội đại biểu toàn quốc lần thứ XIV</div>
+            </div>
+            <div style="padding:12px;font-size:14px;font-weight:700;">
+              Hoạt động quán triệt và học tập toàn văn Văn kiện Đại hội XIV
+            </div>
           </div>
         ` : ''}
 
