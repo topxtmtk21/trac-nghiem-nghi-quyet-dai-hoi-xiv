@@ -817,6 +817,106 @@
     .role-admin { background: #FEF2F2; color: #B91C1C; }
     .role-editor { background: #FEF3C7; color: #92400E; }
     .role-member { background: #F3F4F6; color: #374151; }
+
+    /* Hệ thống Thông tin Tuyên giáo UI */
+    .qt-badge-status {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #FEF2F2;
+      color: #B91C1C;
+      margin: 6px 0;
+    }
+    .qt-badge-status.done { background: #F0FDF4; color: #15803D; }
+    .pdf-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #FFFDF2;
+      border: 1px solid #FDE68A;
+      border-radius: 10px;
+      padding: 9px 10px;
+      margin-bottom: 7px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    body.dark-mode .pdf-row { background: #1E293B; border-color: #475569; }
+    .portal-subtabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .news-card {
+      display: flex;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin-bottom: 9px;
+    }
+    .news-thumb {
+      width: 78px;
+      height: 60px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #B91C1C, #F59E0B);
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .util-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px 6px;
+      margin-bottom: 16px;
+    }
+    .util-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      padding: 2px;
+    }
+    .util-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #DC2626, #991B1B);
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 3px 8px rgba(185, 28, 28, 0.25);
+    }
+    .util-circle.square { border-radius: 14px; }
+    .util-label { font-size: 11px; line-height: 1.25; font-weight: 600; }
+    .media-channel-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .media-channel-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 10px;
+      text-align: center;
+      background: var(--surface);
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -857,6 +957,10 @@
       <button class="nav-item" data-tab="mistakes" onclick="switchTab('mistakes')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
         <span>Thống kê</span>
+      </button>
+      <button class="nav-item" data-tab="portal" onclick="switchTab('portal')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        <span>Tiện ích</span>
       </button>
       <button class="nav-item" data-tab="admin" onclick="switchTab('admin')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
@@ -1551,6 +1655,9 @@
       } else if (state.tab === 'mistakes') {
         titleEl.textContent = 'Phổ điểm & Câu hay sai';
         main.innerHTML = renderMistakesTab();
+      } else if (state.tab === 'portal') {
+        titleEl.textContent = 'Thông tin Tuyên giáo';
+        main.innerHTML = renderPortalTab();
       } else if (state.tab === 'admin') {
         titleEl.textContent = 'Quản trị & Đồng bộ';
         main.innerHTML = renderAdminTab();
@@ -1584,6 +1691,8 @@
             </div>
           </div>
         </div>
+
+        ${renderQuanTrietCard()}
 
         ${renderSmartCoachCard()}
 
@@ -2563,6 +2672,177 @@ function getOrCreateSheet_(folder, name) {
       localStorage.setItem('nq14_font_scale', String(next));
       applyFontScale(next);
       showToast(next === 0 ? 'Cỡ chữ: Chuẩn' : (next === 1 ? 'Cỡ chữ: Lớn' : 'Cỡ chữ: Rất lớn'));
+    }
+
+    function renderQuanTrietCard() {
+      const usedTurns = Math.min(3, state.history.length);
+      const remainTurns = Math.max(0, 3 - usedTurns);
+      const isDone = state.history.length > 0;
+      const docs = [
+        'Van_kien_dai_hoi_dai_bieu_toan_quoc_lan_thu_14_TAP_1.pdf',
+        'Van_kien_dai_hoi_dai_bieu_toan_quoc_lan_thu_14_TAP_2.pdf',
+        'The_le_cuoc_thi_Dong_dau.pdf'
+      ];
+      return `
+        <div class="card" style="border-color:var(--red-border);">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+            <span style="font-size:12px;font-weight:700;color:var(--text-sub);">🏛️ Ban Tuyên giáo Trung ương</span>
+            <span style="font-size:11px;padding:2px 8px;border:1px solid var(--border);border-radius:6px;color:var(--text-muted);">Nghị quyết</span>
+          </div>
+          <div style="font-size:14px;font-weight:800;line-height:1.4;color:var(--text-main);">
+            Cuộc thi trực tuyến tìm hiểu Nghị quyết Đại hội XIV và Nghị quyết Hội nghị Trung ương lần thứ 2, 3, 4 khóa XIV của Đảng (Tuần thi thứ nhất)
+          </div>
+          <div>
+            <span class="qt-badge-status ${isDone ? 'done' : ''}">${isDone ? 'Đã quán triệt' : 'Chưa quán triệt'}</span>
+            <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:10px;">07/12/2026 00:00 - 13/12/2026 23:59</div>
+          </div>
+          <div style="font-size:12px;font-weight:700;margin-bottom:6px;">Tài liệu kèm theo</div>
+          ${docs.map(d => `
+            <div class="pdf-row">
+              <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">📄 ${escapeHtml(d)}</span>
+              <div style="display:flex;gap:6px;flex-shrink:0;">
+                <button class="btn-sm" style="background:var(--surface);border:1px solid var(--border);" onclick="switchTab('reader');showToast('Đang mở toàn văn văn kiện...');">Xem</button>
+                <button class="btn-sm" style="background:var(--surface);border:1px solid var(--border);" onclick="if(navigator.clipboard){navigator.clipboard.writeText(window.location.href);}showToast('Đã sao chép liên kết chia sẻ!');">🔗</button>
+              </div>
+            </div>
+          `).join('')}
+          <button class="btn-primary" style="margin-top:8px;" onclick="state.quizConfig.count=20;startQuiz('ALL')">
+            Bắt đầu thi (${remainTurns > 0 ? 'còn ' + remainTurns + ' lượt' : 'luyện tập tự do'})
+          </button>
+        </div>
+      `;
+    }
+
+    const PORTAL_NEWS = [
+      { id: 1, cat: 'diemtin', title: 'Giao lưu thể thao gắn kết Việt Nam - Lào', desc: 'Giải giao lưu bóng đá hữu nghị Việt Nam - Lào 2026 quy tụ 12 đội, gần 300 vận động viên tại Vientiane.', time: '5 phút trước', icon: '⚽' },
+      { id: 2, cat: 'chinhsach', title: 'Đột phá phát triển khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số quốc gia', desc: 'Triển khai quyết liệt các định hướng lớn của Nghị quyết Đại hội XIV giai đoạn 2026 - 2030.', time: '13 phút trước', icon: '🚀' },
+      { id: 3, cat: 'diemtin', title: 'Tăng cường công tác kiểm tra, giám sát và kỷ luật của Đảng trong nhiệm kỳ mới', desc: 'Nâng cao năng lực lãnh đạo, sức chiến đấu của tổ chức cơ sở đảng và đội ngũ đảng viên.', time: '25 phút trước', icon: '⚖️' },
+      { id: 4, cat: 'danhchoban', title: 'Hướng dẫn ôn tập nhanh 107 câu hỏi trọng tâm Nghị quyết Đại hội XIV', desc: 'Tổng hợp các mốc chỉ tiêu GDP 10%/năm, HDI 0,8 và 3 đột phá chiến lược.', time: '1 giờ trước', icon: '📘' }
+    ];
+
+    function renderPortalTab() {
+      if (!state.portalSubTab) state.portalSubTab = 'utils';
+      if (!state.newsCat) state.newsCat = 'all';
+      if (!state.mediaCat) state.mediaCat = 'vtvgo';
+      const savedNews = JSON.parse(localStorage.getItem('nq14_saved_news') || '[]');
+      const pollVote = localStorage.getItem('nq14_poll_vote') || '';
+
+      return `
+        <div style="display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:8px 12px;margin-bottom:10px;font-size:12.5px;font-weight:600;">
+          <span>📍 Thành phố Hà Nội</span>
+          <span style="background:#FEF3C7;color:#92400E;padding:3px 9px;border-radius:8px;font-weight:700;">18°C</span>
+        </div>
+
+        <div class="portal-subtabs">
+          <button class="chip-btn ${state.portalSubTab==='news'?'selected':''}" onclick="state.portalSubTab='news';render();">📰 Tin tức</button>
+          <button class="chip-btn ${state.portalSubTab==='media'?'selected':''}" onclick="state.portalSubTab='media';render();">🎬 Đa ph.tiện</button>
+          <button class="chip-btn ${state.portalSubTab==='utils'?'selected':''}" onclick="state.portalSubTab='utils';render();">❖ Tiện ích</button>
+        </div>
+
+        ${state.portalSubTab === 'news' ? `
+          <div style="display:flex;gap:6px;margin-bottom:10px;overflow-x:auto;">
+            <button class="chip-btn ${state.newsCat==='all'?'selected':''}" onclick="state.newsCat='all';render();">Tất cả</button>
+            <button class="chip-btn ${state.newsCat==='diemtin'?'selected':''}" onclick="state.newsCat='diemtin';render();">Điểm tin</button>
+            <button class="chip-btn ${state.newsCat==='chinhsach'?'selected':''}" onclick="state.newsCat='chinhsach';render();">Chủ trương</button>
+            <button class="chip-btn ${state.newsCat==='danhchoban'?'selected':''}" onclick="state.newsCat='danhchoban';render();">Dành cho bạn</button>
+          </div>
+          <input type="text" class="form-control" value="${escapeHtml(state.newsQuery || '')}"
+            placeholder="🔍 Tìm kiếm tin tức..." oninput="state.newsQuery=this.value;render();" style="margin-bottom:10px;" />
+          ${PORTAL_NEWS.filter(n => (state.newsCat === 'all' || n.cat === state.newsCat) && (!state.newsQuery || n.title.toLowerCase().includes(state.newsQuery.toLowerCase()))).map(n => `
+            <div class="news-card">
+              <div class="news-thumb">${n.icon}</div>
+              <div style="flex:1;">
+                <div style="font-size:13px;font-weight:700;line-height:1.35;">${escapeHtml(n.title)}</div>
+                <div style="font-size:11.5px;color:var(--text-sub);margin-top:3px;">${escapeHtml(n.desc)}</div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+                  <span style="font-size:11px;color:var(--text-muted);">📅 ${escapeHtml(n.time)}</span>
+                  <button class="btn-sm" style="background:var(--bg-app);" onclick="toggleSaveNews(${n.id})">${savedNews.includes(n.id) ? '★ Đã lưu' : '☆ Lưu tin'}</button>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        ` : ''}
+
+        ${state.portalSubTab === 'media' ? `
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px;">
+            <button class="chip-btn ${state.mediaCat==='vtvgo'?'selected':''}" onclick="state.mediaCat='vtvgo';render();">VTVgo</button>
+            <button class="chip-btn ${state.mediaCat==='photo'?'selected':''}" onclick="state.mediaCat='photo';render();">Ảnh</button>
+            <button class="chip-btn ${state.mediaCat==='video'?'selected':''}" onclick="state.mediaCat='video';render();">Video</button>
+            <button class="chip-btn ${state.mediaCat==='podcast'?'selected':''}" onclick="state.mediaCat='podcast';render();">Podcast</button>
+          </div>
+          <div class="section-title"><span>KÊNH TRUYỀN HÌNH</span></div>
+          <div class="media-channel-row">
+            <div class="media-channel-card" onclick="window.open('https://vtvgo.vn/xem-truc-tuyen-kenh-vtv1-1.html','_blank')">
+              <div style="font-size:24px;font-weight:900;color:#B91C1C;">VTV1</div>
+              <div style="font-size:11.5px;color:var(--text-muted);margin-top:4px;">Thời sự &amp; Chính luận</div>
+            </div>
+            <div class="media-channel-card" onclick="window.open('https://vtvgo.vn/xem-truc-tuyen-kenh-vtv5-5.html','_blank')">
+              <div style="font-size:24px;font-weight:900;color:#15803D;">VTV5</div>
+              <div style="font-size:11.5px;color:var(--text-muted);margin-top:4px;">Truyền hình Dân tộc</div>
+            </div>
+          </div>
+          <div class="section-title"><span>TIN CHÍNH TRỊ NỔI BẬT</span></div>
+          <div class="card" style="cursor:pointer;" onclick="switchTab('reader')">
+            <div style="font-size:13.5px;font-weight:700;color:var(--red-primary);">🎥 Toàn văn Nghị quyết Đại hội đại biểu toàn quốc lần thứ XIV</div>
+            <div style="font-size:12px;color:var(--text-sub);margin-top:4px;">Chạm để đọc văn kiện và tra cứu các nội dung cốt lõi của Đại hội XIV.</div>
+          </div>
+        ` : ''}
+
+        ${state.portalSubTab === 'utils' ? `
+          <div class="section-title"><span>Học tập số</span></div>
+          <div class="util-grid">
+            <button class="util-item" onclick="switchTab('home')"><div class="util-circle">🎓</div><span class="util-label">Học tập số Ban TG</span></button>
+            <button class="util-item" onclick="switchTab('home')"><div class="util-circle">🛡️</div><span class="util-label">Học tập số Bộ Công an</span></button>
+          </div>
+
+          <div class="section-title"><span>Sáng kiến, góp ý</span></div>
+          <div class="util-grid">
+            <button class="util-item" onclick="submitFeedbackPrompt()"><div class="util-circle">💬</div><span class="util-label">Phản ánh kiến nghị</span></button>
+          </div>
+
+          <div class="section-title"><span>Nghiệp vụ Đảng</span></div>
+          <div class="util-grid">
+            <button class="util-item" onclick="votePollPrompt()"><div class="util-circle">📊</div><span class="util-label">Thăm dò dư luận</span></button>
+            <button class="util-item" onclick="switchTab('patterns')"><div class="util-circle">📒</div><span class="util-label">Sổ tay Đảng viên</span></button>
+            <button class="util-item" onclick="switchTab('reader')"><div class="util-circle square">📄</div><span class="util-label">Văn bản hướng dẫn</span></button>
+            <button class="util-item" onclick="switchTab('admin')"><div class="util-circle">⚙️</div><span class="util-label">Điều hành tác nghiệp</span></button>
+            <button class="util-item" onclick="switchTab('mistakes')"><div class="util-circle">🎙️</div><span class="util-label">Báo cáo viên</span></button>
+          </div>
+
+          <div class="section-title"><span>Tra cứu thông tin</span></div>
+          <div class="util-grid">
+            <button class="util-item" onclick="openFlashcardModal()"><div class="util-circle">📚</div><span class="util-label">Thư viện số</span></button>
+          </div>
+
+          ${pollVote ? `<div class="card" style="font-size:12px;color:#15803D;">✓ Bạn đã tham gia Thăm dò dư luận: <strong>${escapeHtml(pollVote)}</strong></div>` : ''}
+        ` : ''}
+      `;
+    }
+
+    function toggleSaveNews(id) {
+      const saved = JSON.parse(localStorage.getItem('nq14_saved_news') || '[]');
+      const idx = saved.indexOf(id);
+      if (idx >= 0) { saved.splice(idx, 1); showToast('Đã bỏ lưu bài viết'); }
+      else { saved.push(id); showToast('Đã lưu bài viết vào danh sách đọc sau!'); }
+      localStorage.setItem('nq14_saved_news', JSON.stringify(saved));
+      render();
+    }
+
+    function submitFeedbackPrompt() {
+      const text = prompt('Nhập nội dung phản ánh, kiến nghị hoặc sáng kiến của bạn:');
+      if (!text || !text.trim()) return;
+      const list = JSON.parse(localStorage.getItem('nq14_feedbacks') || '[]');
+      list.unshift({ time: new Date().toLocaleString('vi-VN'), text: text.trim() });
+      localStorage.setItem('nq14_feedbacks', JSON.stringify(list));
+      showToast('Đã ghi nhận phản ánh kiến nghị của bạn!');
+    }
+
+    function votePollPrompt() {
+      const ans = prompt('Thăm dò dư luận: Bạn đánh giá mức độ hữu ích của ứng dụng học tập Nghị quyết Đại hội XIV? (Nhập: Rất hữu ích / Hữu ích / Cần cải thiện)', 'Rất hữu ích');
+      if (!ans || !ans.trim()) return;
+      localStorage.setItem('nq14_poll_vote', ans.trim());
+      showToast('Cảm ơn bạn đã tham gia thăm dò dư luận!');
+      render();
     }
 
     applyFontScale(parseInt(localStorage.getItem('nq14_font_scale') || '0', 10));
