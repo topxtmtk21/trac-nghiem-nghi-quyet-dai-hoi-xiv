@@ -1,0 +1,2575 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#B91C1C" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>Trắc nghiệm Toàn văn Nghị quyết Đại hội XIV của Đảng (v4 Pro)</title>
+  <style>
+    :root {
+      --red-primary: #B91C1C;
+      --red-dark: #991B1B;
+      --red-light: #FEF2F2;
+      --red-border: #FECACA;
+      --gold-accent: #F59E0B;
+      --green-check: #22C55E;
+      --green-bg: #F0FDF4;
+      --green-border: #BBF7D0;
+      --bg-app: #F3F4F6;
+      --surface: #FFFFFF;
+      --text-main: #1F2937;
+      --text-sub: #4B5563;
+      --text-muted: #6B7280;
+      --border: #E5E7EB;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+      --shadow-md: 0 4px 14px rgba(185, 28, 28, 0.14);
+    }
+
+    body.dark-mode {
+      --red-light: #3B1212;
+      --red-border: #7F1D1D;
+      --green-bg: #0F291A;
+      --green-border: #166534;
+      --bg-app: #0F172A;
+      --surface: #1E293B;
+      --text-main: #F1F5F9;
+      --text-sub: #CBD5E1;
+      --text-muted: #94A3B8;
+      --border: #334155;
+      background: #020617;
+    }
+
+    body.dark-mode .card,
+    body.dark-mode .option-btn,
+    body.dark-mode .form-control,
+    body.dark-mode .bottom-nav,
+    body.dark-mode .modal-sheet {
+      background: #1E293B;
+      color: #F1F5F9;
+      border-color: #334155;
+    }
+
+    body.dark-mode .chip-btn {
+      background: #0F172A;
+      color: #CBD5E1;
+      border-color: #334155;
+    }
+
+    body.dark-mode .chip-btn.selected {
+      background: #7F1D1D;
+      color: #FFFFFF;
+      border-color: #EF4444;
+    }
+
+    .flashcard-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: var(--surface);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .flashcard-item:hover { border-color: var(--red-primary); }
+    .flashcard-answer {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 12.5px;
+      color: #16A34A;
+      display: none;
+    }
+    .flashcard-item.flipped .flashcard-answer { display: block; }
+
+    body.font-lg .q-text { font-size: 16.5px !important; line-height: 1.55 !important; }
+    body.font-lg .opt-btn { font-size: 14.5px !important; }
+    body.font-lg .exp-item { font-size: 13.5px !important; }
+    body.font-xl .q-text { font-size: 18.5px !important; line-height: 1.6 !important; }
+    body.font-xl .opt-btn { font-size: 16px !important; }
+    body.font-xl .exp-item { font-size: 14.5px !important; }
+
+    .coach-card {
+      background: linear-gradient(135deg, #EFF6FF 0%, #F0FDF4 100%);
+      border: 1px solid #BFDBFE;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    body.dark-mode .coach-card {
+      background: linear-gradient(135deg, #1E293B 0%, #0F291A 100%);
+      border-color: #334155;
+    }
+    .flag-pill-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .flag-pill {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FDE68A;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #E5E7EB;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 0 30px rgba(0,0,0,0.12);
+      overflow-x: hidden;
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, #C81E1E 0%, #B91C1C 60%, #991B1B 100%);
+      color: #FFFFFF;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 8px rgba(153, 27, 27, 0.25);
+      background-image: 
+        radial-gradient(circle at 85% 20%, rgba(255, 215, 0, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 15% 80%, rgba(255, 255, 255, 0.08) 0%, transparent 40%),
+        linear-gradient(135deg, #C81E1E 0%, #B91C1C 60%, #991B1B 100%);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 44px;
+    }
+
+    .btn-icon-header {
+      background: rgba(255,255,255,0.14);
+      border: none;
+      color: #FFF;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .header-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      text-align: center;
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      min-width: 44px;
+      gap: 6px;
+    }
+
+    .timer-pill {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #FDE047;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-pill.urgent {
+      background: #FEF2F2;
+      color: #B91C1C;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+
+    .user-pill {
+      background: rgba(255,255,255,0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      max-width: 110px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .main-view {
+      flex: 1;
+      padding: 16px 16px 86px 16px;
+      overflow-y: auto;
+      background: #FAFAFA;
+    }
+
+    .main-view.pure-white {
+      background: #FFFFFF;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 440px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 2px 10px 2px;
+      z-index: 50;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.04);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 4px 0;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      color: var(--red-primary);
+    }
+
+    .nav-item svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #B91C1C 0%, #881337 100%);
+      border-radius: 16px;
+      padding: 18px;
+      color: #FFFFFF;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.35;
+      margin: 0 0 6px 0;
+    }
+
+    .hero-sub {
+      font-size: 12.5px;
+      opacity: 0.92;
+      margin: 0 0 14px 0;
+      line-height: 1.45;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: rgba(0,0,0,0.2);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: #FDE047;
+    }
+
+    .stat-lbl {
+      font-size: 10.5px;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .input-group {
+      margin-bottom: 11px;
+    }
+    .input-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-bottom: 5px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #D1D5DB;
+      border-radius: 10px;
+      font-size: 13.5px;
+      color: var(--text-main);
+      background: #FFFFFF;
+      outline: none;
+    }
+    .form-control:focus {
+      border-color: var(--red-primary);
+    }
+
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .chip-btn {
+      padding: 8px 4px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      cursor: pointer;
+      text-align: center;
+    }
+    .chip-btn.selected {
+      border-color: var(--red-primary);
+      background: var(--red-light);
+      color: var(--red-primary);
+    }
+
+    .topic-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #FFFFFF;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .topic-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+    .topic-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .topic-badge {
+      background: var(--red-light);
+      color: var(--red-primary);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(180deg, #C81E1E 0%, #991B1B 100%);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(185, 28, 28, 0.25);
+    }
+
+    .btn-outline-red {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1.5px solid #D1D5DB;
+      background: #FFFFFF;
+      color: var(--red-primary);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+
+    .quiz-progress-bar {
+      width: 100%;
+      height: 6px;
+      background: #E5E7EB;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      background: var(--red-primary);
+      transition: width 0.25s ease;
+    }
+
+    .q-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .q-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .q-text {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: #111827;
+      margin: 0;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: #FFFFFF;
+      border: 1.5px solid #E5E7EB;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--text-main);
+    }
+
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: #F3F4F6;
+      color: var(--text-sub);
+      font-weight: 800;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .opt-btn.selected {
+      border-color: var(--red-primary);
+      background: var(--red-light);
+    }
+    .opt-btn.selected .opt-letter {
+      background: var(--red-primary);
+      color: #FFFFFF;
+    }
+
+    .opt-btn.correct {
+      border-color: #16A34A;
+      background: #F0FDF4;
+    }
+    .opt-btn.correct .opt-letter {
+      background: #16A34A;
+      color: #FFFFFF;
+    }
+
+    .opt-btn.wrong {
+      border-color: #DC2626;
+      background: #FEF2F2;
+    }
+    .opt-btn.wrong .opt-letter {
+      background: #DC2626;
+      color: #FFFFFF;
+    }
+
+    .exp-box {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 12px;
+      padding: 13px;
+      margin-top: 10px;
+      font-size: 12.8px;
+      line-height: 1.5;
+    }
+    .exp-title {
+      font-weight: 800;
+      color: #92400E;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .exp-item {
+      padding: 6px 8px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+    }
+    .exp-item:last-child { margin-bottom: 0; }
+    .exp-item.is-right {
+      background: #DCFCE7;
+      color: #14532D;
+      border-left: 3px solid #16A34A;
+    }
+    .exp-item.is-wrong {
+      background: #FFFFFF;
+      color: #4B5563;
+      border-left: 3px solid #D1D5DB;
+    }
+
+    .result-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px 16px 20px 16px;
+      min-height: calc(100vh - 110px);
+      justify-content: space-between;
+    }
+
+    .result-illustration {
+      margin: 8px 0 20px 0;
+      width: 156px;
+      height: 156px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .result-user-line {
+      font-size: 16px;
+      font-weight: 700;
+      color: #B91C1C;
+      margin: 0 0 12px 0;
+    }
+
+    .result-score-line {
+      font-size: 18px;
+      font-weight: 800;
+      color: #991B1B;
+      margin: 0 0 14px 0;
+    }
+
+    .result-time-line {
+      font-size: 15px;
+      font-weight: 500;
+      color: #374151;
+      line-height: 1.55;
+      margin: 0 0 20px 0;
+    }
+
+    .result-actions {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: auto;
+      padding-bottom: 10px;
+    }
+
+    .pattern-card {
+      background: #FFFFFF;
+      border-left: 4px solid var(--red-primary);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+    .pattern-tag {
+      display: inline-block;
+      background: var(--red-light);
+      color: var(--red-primary);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .pattern-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #111827;
+      margin: 0 0 6px 0;
+    }
+    .pattern-body {
+      font-size: 12.8px;
+      color: var(--text-sub);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 0;
+    }
+
+    mark {
+      background: #FDE047;
+      color: #111827;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    .dist-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .dist-label {
+      width: 92px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+    .dist-track {
+      flex: 1;
+      height: 10px;
+      background: #F3F4F6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .dist-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+    .dist-val {
+      width: 36px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1F2937;
+      color: #FFFFFF;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      z-index: 200;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      max-width: 90%;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%;
+      max-width: 440px;
+      background: #FFFFFF;
+      border-radius: 20px 20px 0 0;
+      padding: 18px;
+      max-height: 82vh;
+      overflow-y: auto;
+    }
+    .q-grid-map {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .q-map-dot {
+      height: 38px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #F9FAFB;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .q-map-dot.answered {
+      background: var(--red-light);
+      border-color: var(--red-primary);
+      color: var(--red-primary);
+    }
+    .q-map-dot.current {
+      background: var(--red-primary);
+      color: #FFFFFF;
+      border-color: var(--red-primary);
+    }
+
+    .badge-role {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .role-admin { background: #FEF2F2; color: #B91C1C; }
+    .role-editor { background: #FEF3C7; color: #92400E; }
+    .role-member { background: #F3F4F6; color: #374151; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-left">
+        <button id="btnHeaderBack" class="btn-icon-header" style="display:none;" onclick="handleBack()" aria-label="Quay lại">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+      </div>
+      <div id="headerTitle" class="header-title">Nghị quyết Đại hội XIV</div>
+      <div class="header-right">
+        <button id="btnFontScale" class="btn-icon-header" onclick="cycleFontScale()" title="Đổi cỡ chữ (Chuẩn / Lớn / Rất lớn)" aria-label="Cỡ chữ" style="width:30px;height:30px;font-size:11px;font-weight:800;">A+</button>
+        <button id="btnDarkMode" class="btn-icon-header" onclick="toggleDarkMode()" title="Bật/tắt chế độ tối" aria-label="Chế độ tối" style="width:30px;height:30px;font-size:14px;">🌙</button>
+        <div id="headerTimer" class="timer-pill" style="display:none;">15:00</div>
+        <div id="headerUserBadge" class="user-pill" onclick="switchTab('admin')" title="Tài khoản thí sinh / Quản trị">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          <span id="headerUserName">Thí sinh</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="mainView" class="main-view"></main>
+
+    <nav id="bottomNav" class="bottom-nav">
+      <button class="nav-item active" data-tab="home" onclick="switchTab('home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+        <span>Luyện thi</span>
+      </button>
+      <button class="nav-item" data-tab="reader" onclick="switchTab('reader')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+        <span>Văn kiện</span>
+      </button>
+      <button class="nav-item" data-tab="patterns" onclick="switchTab('patterns')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        <span>Pattern</span>
+      </button>
+      <button class="nav-item" data-tab="mistakes" onclick="switchTab('mistakes')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        <span>Thống kê</span>
+      </button>
+      <button class="nav-item" data-tab="admin" onclick="switchTab('admin')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        <span>Quản trị</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="mapModal" class="modal-backdrop" onclick="if(event.target===this) toggleMapModal(false)">
+    <div class="modal-sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:15px;">Danh sách câu hỏi trong đề</strong>
+        <button class="btn-sm" style="background:#F3F4F6;" onclick="toggleMapModal(false)">Đóng</button>
+      </div>
+      <div id="qGridMap" class="q-grid-map"></div>
+    </div>
+  </div>
+
+  <div id="excerptModal" class="modal-backdrop" onclick="if(event.target===this) toggleExcerptModal(false)">
+    <div class="modal-sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong style="font-size:15px;color:#B91C1C;">Đối chiếu Văn kiện Nghị quyết XIV</strong>
+        <button class="btn-sm" style="background:#F3F4F6;" onclick="toggleExcerptModal(false)">Đóng</button>
+      </div>
+      <div id="excerptBody" style="font-size:13px;line-height:1.6;color:#374151;"></div>
+    </div>
+  </div>
+
+  <div id="flashcardModal" class="modal-backdrop" onclick="if(event.target===this) closeFlashcardModal()">
+    <div class="modal-sheet" style="max-height:85vh;display:flex;flex-direction:column;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;font-size:15px;">Tra cứu nhanh &amp; Flashcard</h3>
+        <button class="btn-sm" onclick="closeFlashcardModal()">Đóng</button>
+      </div>
+      <input id="flashcardSearchInp" type="text" class="form-control" placeholder="Tìm từ khóa (VD: GDP, 2030, HDI, Điều lệ...)" oninput="renderFlashcardList()" style="margin-bottom:10px;" />
+      <div id="flashcardList" style="overflow-y:auto;flex:1;padding-right:2px;"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="./questions.js"></script>
+  <script>
+    const DEFAULT_QUESTIONS = Array.isArray(window.DEFAULT_QUESTIONS) ? window.DEFAULT_QUESTIONS : [];
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function hashStr(str) {
+      let h = 0x811c9dc5;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 0x01000193);
+      }
+      return (h >>> 0).toString(16).padStart(8, '0');
+    }
+    const RESOLUTION_SECTIONS = [{"part": "Mở đầu & Phần I.1 — Kết quả thực hiện Nghị quyết Đại hội XIII (Trang 1–3)", "text": "Đại hội đại biểu toàn quốc lần thứ XIV Đảng Cộng sản Việt Nam diễn ra từ ngày 19/01/2026 đến ngày 23/01/2026, tại Thủ đô Hà Nội. Ngày 23/01/2026 quyết nghị: Tán thành những nội dung cơ bản về đánh giá kết quả thực hiện Nghị quyết Đại hội XIII; tổng kết 40 năm Đổi mới; tổng kết 15 năm thi hành Điều lệ Đảng (2011 - 2025). Nhiệm kỳ XIII đạt nhiều điểm sáng nổi bật: kinh tế vĩ mô cơ bản ổn định, kiểm soát tốt lạm phát, bội chi, nợ công; xử lý dứt điểm nhiều dự án tồn đọng, doanh nghiệp thua lỗ kéo dài, tổ chức tín dụng yếu kém; khống chế đại dịch Covid-19 bằng 'ngoại giao vắcxin', tiêm chủng miễn phí toàn quốc và thực hiện mục tiêu 'kép'. Cuộc cách mạng sắp xếp tổ chức bộ máy theo hướng tinh, gọn, mạnh, hiệu năng, hiệu lực, hiệu quả đạt kết quả mang tính đột phá. Hạn chế: hoàn thiện thể chế kinh tế thị trường còn chậm; năng suất, chất lượng, hiệu quả, khả năng chống chịu và sức cạnh tranh chưa cao; tình trạng ngập lụt, ô nhiễm môi trường ở đô thị lớn, khu công nghiệp, cụm công nghiệp, làng nghề; văn hóa chưa thực sự trở thành nguồn lực nội sinh; giáo dục đào tạo chưa đồng bộ; KHCN còn điểm nghẽn; khâu đánh giá cán bộ, kiểm soát quyền lực còn hạn chế; một số tổ chức ở cấp xã sau sắp xếp thời gian đầu còn lúng túng; phân công phối hợp lập pháp, hành pháp, tư pháp có mặt chưa rõ ràng."}, {"part": "Phần I.2 — Về 40 năm Đổi mới (Trang 3)", "text": "Công cuộc đổi mới do Đảng ta khởi xướng và lãnh đạo là sự lựa chọn mang tính lịch sử, mở ra kỷ nguyên mới. Sự lãnh đạo của Đảng, sức mạnh to lớn của Nhân dân và khối đại đoàn kết toàn dân tộc là nhân tố hàng đầu quyết định mọi thắng lợi của cách mạng Việt Nam; Nhân dân là chủ thể, là trung tâm của công cuộc đổi mới, xây dựng, phát triển đất nước và bảo vệ Tổ quốc."}, {"part": "Phần II.1 & II.2 — 5 Quan điểm chỉ đạo & Mục tiêu 2030, Tầm nhìn 2045 (Trang 3–5)", "text": "Kỷ nguyên vươn mình của dân tộc. 5 Quan điểm chỉ đạo: (1) Kiên định chủ nghĩa Mác - Lênin, tư tưởng Hồ Chí Minh, lý luận về đường lối đổi mới; lấy phát triển để ổn định, ổn định để thúc đẩy phát triển nhanh, bền vững. (2) Phát triển kinh tế, xã hội, bảo vệ môi trường là trung tâm; xây dựng Đảng là then chốt; phát triển văn hóa, con người là nền tảng; tăng cường quốc phòng, an ninh và đẩy mạnh đối ngoại, hội nhập quốc tế là trọng yếu, thường xuyên. (3) Phát huy sức mạnh văn hóa, con người thành nguồn lực nội sinh; lấy KHCN, đổi mới sáng tạo, chuyển đổi số quốc gia là động lực chính; kinh tế nhà nước giữ vai trò chủ đạo, kinh tế tư nhân là một động lực quan trọng nhất; đồng bộ chuyển đổi số, chuyển đổi xanh, chuyển đổi năng lượng, chuyển đổi cơ cấu và nâng cao chất lượng nguồn nhân lực. (4) Bảo vệ Tổ quốc từ sớm, từ xa; bảo vệ cao nhất lợi ích quốc gia - dân tộc trên cơ sở các nguyên tắc cơ bản của luật pháp quốc tế và Hiến chương Liên hợp quốc. (5) Xây dựng, chỉnh đốn Đảng trong sạch, vững mạnh toàn diện; đấu tranh phòng, chống tham nhũng, lãng phí, quan liêu, tiêu cực, 'tự diễn biến', 'tự chuyển hóa'. Mục tiêu đến năm 2030: trở thành nước đang phát triển có công nghiệp hiện đại, thu nhập trung bình cao. Tầm nhìn đến năm 2045: trở thành nước phát triển, thu nhập cao vì một nước Việt Nam hòa bình, độc lập, dân chủ, giàu mạnh, phồn vinh, văn minh, hạnh phúc, vững bước đi lên chủ nghĩa xã hội."}, {"part": "Phần II.3 — Hệ thống Chỉ tiêu chủ yếu 5 năm 2026 - 2030 (Trang 5–6)", "text": "Về kinh tế: Tăng trưởng GDP bình quân giai đoạn 2026 - 2030 từ 10%/năm trở lên; GDP bình quân đầu người đến năm 2030 đạt khoảng 8.500 USD; tỉ trọng công nghiệp chế biến, chế tạo đạt khoảng 28% GDP; tỉ trọng kinh tế số đạt khoảng 30% GDP; đóng góp của TFP vào tăng trưởng đạt trên 55%; tốc độ tăng năng suất lao động đạt khoảng 8,5%/năm; giảm tiêu hao năng lượng trên đơn vị GDP mức 1 - 1,5%/năm; tỉ lệ đô thị hóa đạt trên 50%; tổng tích lũy tài sản khoảng 35 - 36% GDP; tiêu dùng cuối cùng khoảng 61 - 62% GDP; tổng vốn đầu tư toàn xã hội bình quân 5 năm khoảng 40% GDP (đầu tư công chiếm 20 - 22%); huy động ngân sách nhà nước đạt 18% GDP; bội chi ngân sách khoảng 5% GDP. Về xã hội: Chỉ số HDI phấn đấu đạt khoảng 0,8; tuổi thọ trung bình đạt khoảng 75,5 tuổi (sống khỏe mạnh tối thiểu 68 năm); lao động nông nghiệp giảm còn dưới 20%; lao động qua đào tạo có bằng cấp, chứng chỉ đạt 35 - 40%; tỉ lệ hộ nghèo đa chiều giảm 1 - 1,5 điểm %/năm; thuộc nhóm 40 quốc gia có chỉ số hạnh phúc cao nhất. Về môi trường: Tỉ lệ che phủ rừng duy trì mức 42%; xử lý và tái sử dụng nước thải lưu vực các sông đạt 65 - 70%; phát thải khí nhà kính giảm 8 - 9%; cơ sở sản xuất kinh doanh đạt quy chuẩn môi trường đạt 98 - 100%; khu bảo tồn biển, ven biển đạt tối thiểu 6% diện tích tự nhiên vùng biển quốc gia."}, {"part": "Phần II.4 — 12 Định hướng phát triển giai đoạn 2026 - 2030 (Trang 6–9)", "text": "(1) Hoàn thiện đồng bộ thể chế: thể chế chính trị là then chốt, thể chế kinh tế là trọng tâm, các thể chế khác là quan trọng. (2) Mô hình tăng trưởng mới: trọng tâm là kinh tế dữ liệu, kinh tế số, kinh tế xanh, kinh tế tuần hoàn; hình thành các đặc khu kinh tế thế hệ mới; giải quyết tốt mối quan hệ giữa tự chủ sản xuất trong nước với tham gia mạng sản xuất, chuỗi giá trị toàn cầu. (3) Văn hóa đồng bộ trên nền tảng hệ giá trị quốc gia, hệ giá trị văn hóa, hệ giá trị gia đình và chuẩn mực con người Việt Nam (đạo đức, trí tuệ, ý thức dân tộc, trách nhiệm công dân, thượng tôn pháp luật, năng lực sáng tạo, thẩm mỹ, thể lực, kỹ năng sống, kỹ năng nghề nghiệp, kỹ năng số). (4) Giáo dục quốc dân hiện đại theo hướng 'chuẩn hóa, hiện đại hóa, dân chủ hóa, xã hội hóa và hội nhập quốc tế'; xã hội học tập đa dạng hóa. (5) Đột phá KHCN, đổi mới sáng tạo, chuyển đổi số: tháo gỡ nút thắt về cơ chế quản lý, cơ chế đầu tư, cơ chế tự chủ; ưu tiên công nghệ mới, công nghệ cao, công nghệ chiến lược. (6) Quản lý phát triển xã hội hiện đại, toàn diện, bao trùm, bền vững. (7) Quản lý tài nguyên, bảo vệ môi trường, ngăn chặn suy giảm đa dạng sinh học. (8) Quốc phòng, an ninh: xây dựng Quân đội nhân dân, Công an nhân dân cách mạng, chính quy, tinh nhuệ, hiện đại; bảo vệ vững chắc an ninh quốc gia, an ninh chế độ, an ninh con người, an ninh kinh tế, an ninh dữ liệu, an ninh mạng, an ninh năng lượng, an ninh nguồn nước, an ninh lương thực. (9) Đối ngoại độc lập, tự chủ, tự cường, hòa bình, hữu nghị, hợp tác và phát triển, đa phương hóa, đa dạng hóa. (10) Quán triệt quan điểm 'Dân là gốc'; lấy hạnh phúc và sự hài lòng của Nhân dân làm thước đo và mục tiêu phấn đấu. (11) Xây dựng Nhà nước pháp quyền XHCN; nghiên cứu tổng kết, sửa đổi tổng thể Hiến pháp năm 2013. (12) Xây dựng Đảng thật sự là đạo đức, là văn minh; tổng kết 100 năm Đảng lãnh đạo cách mạng Việt Nam (1930 - 2030), định hướng 100 năm tiếp theo (2030 - 2130); tổng kết 40 năm thực hiện Cương lĩnh; trọng tâm cán bộ cấp chiến lược và cấp cơ sở, nhất là người đứng đầu; tăng cường giám sát thường xuyên."}, {"part": "Phần II.5 — 6 Nhiệm vụ trọng tâm & 3 Đột phá chiến lược (Trang 9–11)", "text": "6 Nhiệm vụ trọng tâm: (1) Xây dựng đồng bộ thể chế phát triển phù hợp với mô hình chính quyền 3 cấp. (2) Xây dựng, chỉnh đốn Đảng; đổi mới công tác thẩm định, đánh giá cán bộ; kiểm soát quyền lực. (3) Kinh tế thị trường định hướng XHCN hiện đại đáp ứng yêu cầu phát triển lực lượng sản xuất mới; kinh tế nhà nước chủ đạo bảo đảm ổn định vĩ mô, các cân đối lớn, định hướng chiến lược và dẫn dắt; kinh tế tư nhân là một động lực quan trọng nhất. (4) Đột phá KHCN, ưu tiên công nghiệp, công nghệ chiến lược, trọng tâm là chip bán dẫn, trí tuệ nhân tạo. (5) Phát triển con người, văn hóa, giáo dục, chăm sóc sức khỏe nhân dân; bảo đảm an ninh, an sinh, an toàn, an dân, nhất là đối tượng chính sách, yếu thế, lực lượng lao động trong khu vực phi chính thức. (6) Xây dựng QĐND, CAND cách mạng, chính quy, tinh nhuệ, hiện đại; nâng tầm đối ngoại đảng, ngoại giao nhà nước và đối ngoại nhân dân. 3 Đột phá chiến lược: (1) Đột phá thể chế phát triển; đẩy mạnh phân cấp, phân quyền giữa Trung ương và địa phương, phát huy tự chủ, tự chịu trách nhiệm của địa phương; xây dựng hệ sinh thái khởi nghiệp mới. (2) Chuyển đổi cơ cấu và nâng cao chất lượng nguồn nhân lực; bảo vệ cán bộ dám nghĩ, dám làm, dám chịu trách nhiệm; đánh giá cán bộ theo chủ trương 'có vào, có ra', 'có lên, có xuống'. (3) Kết cấu hạ tầng kinh tế - xã hội đồng bộ: hạ tầng giao thông đa phương thức, hạ tầng công nghệ, chuyển đổi số, chuyển đổi xanh, chuyển đổi năng lượng, thích ứng biến đổi khí hậu, văn hóa, giáo dục, thể thao."}, {"part": "Phần III, IV, V, VI, VII — Điều lệ Đảng & Ban Chấp hành Trung ương khóa XIV (Trang 12)", "text": "Phần III: Thông qua Báo cáo chính trị và Báo cáo tổng kết 40 năm đổi mới; giao BCH Trung ương khóa XIV hoàn thiện và chính thức ban hành. Phần IV: Thông qua Báo cáo tổng kết 15 năm thi hành Điều lệ Đảng (2011 - 2025); đồng ý không bổ sung, sửa đổi Điều lệ Đảng hiện hành. Giao BCH Trung ương khóa XIV nghiên cứu tổng kết ngay từ đầu nhiệm kỳ để đề xuất bổ sung, sửa đổi Điều lệ Đảng cùng với bổ sung, sửa đổi Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên CNXH tại Đại hội XV vào dịp kỷ niệm 100 năm Ngày thành lập Đảng; điều chỉnh kịp thời qua các quy định, hướng dẫn của Trung ương. Phần V: Thông qua Báo cáo kiểm điểm sự lãnh đạo, chỉ đạo của BCH Trung ương khóa XIII. Phần VI: Thông qua kết quả bầu Ban Chấp hành Trung ương Đảng khóa XIV gồm 200 đồng chí, trong đó có 180 đồng chí Ủy viên chính thức và 20 đồng chí Ủy viên dự khuyết. Phần VII: Tổ chức thực hiện và lời kêu gọi toàn Đảng, toàn dân, toàn quân thực hiện thắng lợi Nghị quyết Đại hội XIV."}];
+
+    const EXAM_PATTERNS = [
+      {
+        tag: "PATTERN 1 • CẤU TRÚC CON SỐ VÀNG",
+        title: "Quy tắc dãy số tiến 3 - 5 - 6 - 7 - 12 - 15 - 40 - 100",
+        body: "Toàn bộ Nghị quyết Đại hội XIV neo vào các mốc số lượng chuẩn: 3 Đột phá chiến lược • 5 Quan điểm chỉ đạo • 6 Nhiệm vụ trọng tâm • 7 Phần La Mã (I–VII) • 12 Định hướng phát triển • 15 năm thi hành Điều lệ Đảng (2011–2025) • 40 năm Đổi mới • 100 năm Đảng lãnh đạo (1930–2030) & 200 Ủy viên BCH Trung ương (180 chính thức + 20 dự khuyết)."
+      },
+      {
+        tag: "PATTERN 2 • BẪY ĐẢO VAI TRÒ",
+        title: "Bộ tứ 'Trung tâm – Then chốt – Nền tảng – Trọng yếu, thường xuyên'",
+        body: "Đề thi hay tráo đổi vị trí giữa các vế: (1) Kinh tế, xã hội, môi trường = TRUNG TÂM; (2) Xây dựng Đảng = THEN CHỐT; (3) Văn hóa, con người = NỀN TẢNG; (4) Quốc phòng, an ninh, đối ngoại = TRỌNG YU, THƯỜNG XUYÊN. Riêng về thể chế: Thể chế chính trị = THEN CHỐT, thể chế kinh tế = TRỌNG TÂM."
+      },
+      {
+        tag: "PATTERN 3 • CẶP SỐ ĐỐI XỨNG 1 - 1,5%",
+        title: "Hai chỉ tiêu cùng có mức giảm '1 - 1,5%/năm'",
+        body: "Có đúng 2 chỉ tiêu giảm mang cùng biên độ 1 - 1,5: (1) Giảm tiêu hao năng lượng trên đơn vị GDP ở mức 1 - 1,5%/năm; (2) Giảm tỉ lệ hộ nghèo đa chiều duy trì mức 1 - 1,5 điểm %/năm."
+      },
+      {
+        tag: "PATTERN 4 • NHÓM CHỈ TIÊU KINH TẾ BỨT PHÁ",
+        title: "Bộ số '10% - 8.500 - 28/30 - 55% - 8,5%'",
+        body: "Giai đoạn 2026–2030: GDP ≥ 10%/năm • GDP/người ~8.500 USD • Công nghiệp chế biến chế tạo ~28% GDP, Kinh tế số ~30% GDP (chế biến đứng trước 28, số đứng sau 30) • TFP > 55% • Năng suất lao động ~8,5%/năm."
+      },
+      {
+        tag: "PATTERN 5 • BỘ SỐ TÀI KHÓA & ĐẦU TƯ",
+        title: "Quy luật '35-36 / 61-62' và '40 / 20-22 / 18 / 5'",
+        body: "Tích lũy tài sản (35–36% GDP) + Tiêu dùng cuối cùng (61–62% GDP) xấp xỉ 97–98% GDP. Tổng vốn đầu tư toàn xã hội = 40% GDP (trong đó đầu tư công chiếm 20–22%). Huy động ngân sách = 18% GDP, bội chi = 5% GDP."
+      },
+      {
+        tag: "PATTERN 6 • CHỈ TIÊU XÃ HỘI & MÔI TRƯỜNG",
+        title: "Con số tròn chục & ngưỡng tối thiểu",
+        body: "HDI ~0,8 • Tuổi thọ 75,5 tuổi (sống khỏe ≥ 68 năm) • Lao động nông nghiệp < 20%, qua đào tạo có bằng cấp 35–40% • Top 40 chỉ số hạnh phúc • Che phủ rừng 42% • Xử lý nước thải lưu vực sông 65–70% • Giảm khí nhà kính 8–9% • Cơ sở đạt chuẩn môi trường 98–100% • Bảo tồn biển tối thiểu 6%."
+      },
+      {
+        tag: "PATTERN 7 • ĐIỂM MỚI ĐẶC THÙ ĐẠI HỘI XIV",
+        title: "Các từ khóa nhận diện văn kiện khóa XIV",
+        body: "Từ khóa chuẩn: 'Kỷ nguyên vươn mình của dân tộc' • 'Mô hình chính quyền 3 cấp' • 'Sửa đổi tổng thể Hiến pháp năm 2013' • 'Không bổ sung, sửa đổi Điều lệ Đảng hiện hành' (để sửa cùng Cương lĩnh tại ĐH XV) • 'Chip bán dẫn, trí tuệ nhân tạo' • 'Lao động khu vực phi chính thức' • 'Có vào, có ra, có lên, có xuống'."
+      }
+    ];
+
+    const STORAGE_KEYS = {
+      QUESTIONS: 'nq14_questions_v3',
+      MISTAKES: 'nq14_mistakes_v3',
+      HISTORY: 'nq14_history_v3',
+      USERS: 'nq14_users_v3',
+      CURRENT_USER: 'nq14_current_user_v3',
+      DRIVE_CFG: 'nq14_drive_cfg_v3'
+    };
+
+    let timerInterval = null;
+
+    let state = {
+      tab: 'home',
+      screen: 'main',
+      questions: [],
+      mistakes: {},
+      history: [],
+      users: [],
+      currentUser: { name: 'Huỳnh Hồ Hoành Sơn', unit: 'Báo Thanh Niên', role: 'member', email: '' },
+      adminLoggedIn: false,
+      driveConfig: {
+        ownerEmail: 'topxtmtk21@gmail.com',
+        webhookUrl: '',
+        autoSync: true,
+        lastSync: 'Chưa đồng bộ'
+      },
+      quizConfig: {
+        count: 10,
+        topic: 'ALL',
+        instantExplain: true,
+        shuffleOptions: true,
+        useTimer: true
+      },
+      readerQuery: '',
+      quizSession: null,
+      lastResult: null,
+      adminSubTab: 'questions'
+    };
+
+    function initApp() {
+      const savedQ = localStorage.getItem(STORAGE_KEYS.QUESTIONS);
+      state.questions = savedQ ? JSON.parse(savedQ) : DEFAULT_QUESTIONS;
+
+      const savedM = localStorage.getItem(STORAGE_KEYS.MISTAKES);
+      state.mistakes = savedM ? JSON.parse(savedM) : {};
+
+      const savedH = localStorage.getItem(STORAGE_KEYS.HISTORY);
+      state.history = savedH ? JSON.parse(savedH) : [];
+
+      const savedU = localStorage.getItem(STORAGE_KEYS.USERS);
+      state.users = savedU ? JSON.parse(savedU) : [
+        { id: 1, name: 'Quản trị viên Hệ thống', unit: 'Ban Tổ chức', email: 'topxtmtk21@gmail.com', role: 'admin' },
+        { id: 2, name: 'Huỳnh Hồ Hoành Sơn', unit: 'Báo Thanh Niên', email: 'hoanhson@thanhnien.vn', role: 'editor' },
+        { id: 3, name: 'Nguyễn Trần Duy', unit: 'Báo Thanh Niên', email: 'tranduyn@thanhnien.vn', role: 'admin' }
+      ];
+
+      const savedCU = localStorage.getItem(STORAGE_KEYS.CURRENT_USER);
+      if (savedCU) state.currentUser = { ...state.currentUser, ...JSON.parse(savedCU) };
+
+      const savedDrive = localStorage.getItem(STORAGE_KEYS.DRIVE_CFG);
+      if (savedDrive) state.driveConfig = { ...state.driveConfig, ...JSON.parse(savedDrive) };
+
+      if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+
+      updateHeaderUser();
+      render();
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEYS.QUESTIONS, JSON.stringify(state.questions));
+      localStorage.setItem(STORAGE_KEYS.MISTAKES, JSON.stringify(state.mistakes));
+      localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(state.history));
+      localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(state.users));
+      localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(state.currentUser));
+      localStorage.setItem(STORAGE_KEYS.DRIVE_CFG, JSON.stringify(state.driveConfig));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2700);
+    }
+
+    function updateHeaderUser() {
+      const shortName = (state.currentUser.name || 'Thí sinh').split(' ').slice(-2).join(' ');
+      document.getElementById('headerUserName').textContent = shortName;
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function switchTab(tab) {
+      stopTimer();
+      state.tab = tab;
+      state.screen = 'main';
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      render();
+    }
+
+    function handleBack() {
+      if (state.screen === 'review') {
+        state.screen = 'result';
+        render();
+      } else if (state.screen === 'quiz') {
+        if (confirm('Bạn muốn thoát bài thi hiện tại?')) {
+          stopTimer();
+          state.screen = 'main';
+          render();
+        }
+      } else {
+        stopTimer();
+        state.screen = 'main';
+        render();
+      }
+    }
+
+    function prepareQuestionInstance(rawQ, shouldShuffle) {
+      const indices = [0, 1, 2, 3];
+      if (shouldShuffle) {
+        for (let i = indices.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [indices[i], indices[j]] = [indices[j], indices[i]];
+        }
+      }
+      return {
+        ...rawQ,
+        opts: indices.map(i => rawQ.opts[i]),
+        exp: indices.map(i => rawQ.exp[i]),
+        ans: indices.indexOf(rawQ.ans)
+      };
+    }
+
+    function startQuiz(topic = state.quizConfig.topic, customQuestions = null) {
+      let pool = customQuestions ? [...customQuestions] : (
+        topic === 'ALL' ? [...state.questions] : state.questions.filter(q => q.topic === topic)
+      );
+
+      if (pool.length === 0) {
+        showToast('Chưa có câu hỏi trong mục này!');
+        return;
+      }
+
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+
+      const targetCount = customQuestions ? pool.length : Math.min(state.quizConfig.count, pool.length);
+      const selected = pool.slice(0, targetCount).map(q => prepareQuestionInstance(q, state.quizConfig.shuffleOptions));
+      const totalSeconds = Math.max(300, Math.round(selected.length * 45));
+
+      state.quizSession = {
+        title: customQuestions ? 'Luyện tập câu hay sai' : (topic === 'ALL' ? 'Đề tổng hợp toàn văn' : topic),
+        questions: selected,
+        answers: new Array(selected.length).fill(null),
+        currentIndex: 0,
+        startTime: Date.now(),
+        remainingSec: totalSeconds
+      };
+
+      stopTimer();
+      if (state.quizConfig.useTimer) {
+        timerInterval = setInterval(() => {
+          if (!state.quizSession || state.screen !== 'quiz') {
+            stopTimer();
+            return;
+          }
+          state.quizSession.remainingSec -= 1;
+          updateTimerUI();
+          if (state.quizSession.remainingSec <= 0) {
+            stopTimer();
+            showToast('Hết thời gian làm bài! Hệ thống tự động nộp bài.');
+            submitQuiz();
+          }
+        }, 1000);
+      }
+
+      state.screen = 'quiz';
+      render();
+    }
+
+    function updateTimerUI() {
+      const el = document.getElementById('headerTimer');
+      if (!el || !state.quizSession) return;
+      const sec = Math.max(0, state.quizSession.remainingSec);
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      el.textContent = `${m}:${s}`;
+      el.classList.toggle('urgent', sec <= 60);
+    }
+
+    function selectOption(optIdx) {
+      const sess = state.quizSession;
+      if (!sess) return;
+      if (state.quizConfig.instantExplain && sess.answers[sess.currentIndex] !== null) {
+        return;
+      }
+      sess.answers[sess.currentIndex] = optIdx;
+      render();
+    }
+
+    function submitQuiz() {
+      stopTimer();
+      const sess = state.quizSession;
+      if (!sess) return;
+
+      let correctCount = 0;
+      const wrongIds = [];
+      sess.questions.forEach((q, idx) => {
+        const userAns = sess.answers[idx];
+        const isCorrect = userAns === q.ans;
+        if (isCorrect) correctCount++;
+        else wrongIds.push(q.id);
+
+        if (!state.mistakes[q.id]) state.mistakes[q.id] = { wrong: 0, total: 0 };
+        state.mistakes[q.id].total += 1;
+        if (!isCorrect) {
+          state.mistakes[q.id].wrong += 1;
+        }
+      });
+
+      const total = sess.questions.length;
+      const pct = ((correctCount / total) * 100).toFixed(2);
+      const durationSec = Math.max(1, Math.round((Date.now() - sess.startTime) / 1000));
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      const dateStr = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}`;
+
+      const resultRecord = {
+        id: Date.now(),
+        userName: state.currentUser.name || 'Thí sinh',
+        userUnit: state.currentUser.unit || '',
+        title: sess.title,
+        correct: correctCount,
+        total: total,
+        percent: pct,
+        durationSec: durationSec,
+        timeStr: timeStr,
+        dateStr: dateStr,
+        wrongIds: wrongIds,
+        questions: sess.questions,
+        answers: sess.answers
+      };
+
+      state.lastResult = resultRecord;
+      state.history.unshift(resultRecord);
+      if (state.history.length > 100) state.history.pop();
+      saveState();
+
+      if (state.driveConfig.autoSync && state.driveConfig.webhookUrl) {
+        syncToGoogleDrive(true, resultRecord);
+      }
+
+      state.screen = 'result';
+      render();
+    }
+
+    function toggleMapModal(open) {
+      const modal = document.getElementById('mapModal');
+      if (!open) {
+        modal.classList.remove('open');
+        return;
+      }
+      const sess = state.quizSession;
+      const grid = document.getElementById('qGridMap');
+      grid.innerHTML = sess.questions.map((q, i) => {
+        const cls = [
+          'q-map-dot',
+          sess.answers[i] !== null ? 'answered' : '',
+          i === sess.currentIndex ? 'current' : ''
+        ].join(' ');
+        return `<button class="${cls}" onclick="state.quizSession.currentIndex=${i};toggleMapModal(false);render();">${i + 1}</button>`;
+      }).join('');
+      modal.classList.add('open');
+    }
+
+    function toggleExcerptModal(open, topicName = '') {
+      const modal = document.getElementById('excerptModal');
+      if (!open) {
+        modal.classList.remove('open');
+        return;
+      }
+      const prefix = topicName.split('.')[0].trim();
+      let matched = RESOLUTION_SECTIONS[0];
+      if (prefix === '1') matched = RESOLUTION_SECTIONS[0];
+      else if (prefix === '2') matched = RESOLUTION_SECTIONS[2];
+      else if (prefix === '3') matched = RESOLUTION_SECTIONS[3];
+      else if (prefix === '4') matched = RESOLUTION_SECTIONS[4];
+      else if (prefix === '5') matched = RESOLUTION_SECTIONS[5];
+      else if (prefix === '6') matched = RESOLUTION_SECTIONS[6];
+
+      document.getElementById('excerptBody').innerHTML = `
+        <div style="font-weight:700;color:#991B1B;margin-bottom:6px;">${matched.part}</div>
+        <div style="background:#FFFBEB;padding:12px;border-radius:10px;border:1px solid #FDE68A;">${matched.text}</div>
+      `;
+      modal.classList.add('open');
+    }
+
+    function downloadResultCardImage() {
+      const res = state.lastResult;
+      if (!res) return;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 900;
+      canvas.height = 1280;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, 900, 1280);
+
+      const grad = ctx.createLinearGradient(0, 0, 900, 140);
+      grad.addColorStop(0, '#C81E1E');
+      grad.addColorStop(1, '#991B1B');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 900, 140);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 34px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('KẾT QUẢ BÀI THI TRẮC NGHIỆM', 450, 68);
+      ctx.font = '500 22px sans-serif';
+      ctx.fillStyle = '#FDE047';
+      ctx.fillText('NGHỊ QUYẾT ĐẠI HỘI ĐẠI BIỂU TOÀN QUỐC LẦN THỨ XIV CỦA ĐẢNG', 450, 108);
+
+      ctx.fillStyle = '#FBF5EA';
+      ctx.beginPath();
+      ctx.arc(450, 360, 120, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#F3F4F6';
+      ctx.fillRect(365, 255, 140, 180);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.strokeStyle = '#D1D5DB';
+      ctx.lineWidth = 3;
+      ctx.fillRect(385, 275, 140, 180);
+      ctx.strokeRect(385, 275, 140, 180);
+
+      ctx.fillStyle = '#E5E7EB';
+      for (let y = 310; y <= 410; y += 22) {
+        ctx.fillRect(410, y, 90, 8);
+      }
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.shadowColor = 'rgba(0,0,0,0.15)';
+      ctx.shadowBlur = 16;
+      ctx.beginPath();
+      ctx.roundRect(485, 405, 84, 84, 20);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      ctx.strokeStyle = '#22C55E';
+      ctx.lineWidth = 10;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(508, 448);
+      ctx.lineTo(522, 462);
+      ctx.lineTo(548, 434);
+      ctx.stroke();
+
+      ctx.fillStyle = '#B91C1C';
+      ctx.font = 'bold 36px sans-serif';
+      ctx.fillText(`${res.userName} đã hoàn thành bài thi`, 450, 585);
+
+      if (res.userUnit) {
+        ctx.fillStyle = '#4B5563';
+        ctx.font = '600 26px sans-serif';
+        ctx.fillText(`Đơn vị: ${res.userUnit}`, 450, 635);
+      }
+
+      ctx.fillStyle = '#991B1B';
+      ctx.font = '800 44px sans-serif';
+      ctx.fillText(`Kết quả: ${res.correct}/${res.total} (${res.percent}%)`, 450, 710);
+
+      ctx.fillStyle = '#374151';
+      ctx.font = '500 30px sans-serif';
+      ctx.fillText(`Thời điểm hoàn thành: ${res.timeStr}`, 450, 785);
+      ctx.fillText(`${res.dateStr}`, 450, 830);
+
+      ctx.fillStyle = '#FEF2F2';
+      ctx.beginPath();
+      ctx.roundRect(80, 920, 740, 170, 24);
+      ctx.fill();
+
+      ctx.fillStyle = '#991B1B';
+      ctx.font = 'bold 26px sans-serif';
+      ctx.fillText(`Chuyên đề: ${res.title}`, 450, 985);
+      ctx.fillStyle = '#4B5563';
+      ctx.font = '500 23px sans-serif';
+      ctx.fillText(`Thời gian làm bài: ${res.durationSec} giây • Hệ thống Trắc nghiệm NQ Đại hội XIV`, 450, 1035);
+
+      canvas.toBlob(blob => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `KetQua_NQ14_${res.userName.replace(/\s+/g, '_')}.png`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Đã tải ảnh Chứng nhận Kết quả HD về máy!');
+      });
+    }
+
+    async function syncToGoogleDrive(silent = false, latestResult = null) {
+      const payload = {
+        action: 'push_sync',
+        app: 'TracNghiem_NghiQuyet_DaiHoi_XIV_v3',
+        targetDriveAccount: state.driveConfig.ownerEmail,
+        exportedAt: new Date().toISOString(),
+        latestResult: latestResult || state.lastResult,
+        currentUser: state.currentUser,
+        totalQuestions: state.questions.length,
+        history: state.history,
+        mistakes: state.mistakes,
+        questions: state.questions
+      };
+
+      if (state.driveConfig.webhookUrl) {
+        try {
+          await fetch(state.driveConfig.webhookUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          state.driveConfig.lastSync = new Date().toLocaleString('vi-VN');
+          saveState();
+          if (!silent) showToast('Đã đồng bộ lên Google Drive & Google Sheets (' + state.driveConfig.ownerEmail + ')!');
+          render();
+          return;
+        } catch (err) {
+          if (!silent) showToast('Lỗi kết nối Webhook, đang xuất file JSON dự phòng...');
+        }
+      }
+
+      if (!silent) {
+        downloadFile(
+          `NQ14_DriveSheets_Sync_${new Date().toISOString().slice(0,10)}.json`,
+          JSON.stringify(payload, null, 2),
+          'application/json'
+        );
+        state.driveConfig.lastSync = new Date().toLocaleString('vi-VN') + ' (Xuất tệp JSON)';
+        saveState();
+        showToast('Đã xuất gói dữ liệu chuẩn lưu vào Google Drive ' + state.driveConfig.ownerEmail);
+        render();
+      }
+    }
+
+    async function pullQuestionsFromDrive() {
+      if (!state.driveConfig.webhookUrl) {
+        showToast('Vui lòng nhập Google Apps Script Web App URL trước!');
+        return;
+      }
+      try {
+        const res = await fetch(state.driveConfig.webhookUrl + '?action=get_questions');
+        const data = await res.json();
+        if (Array.isArray(data.questions) && data.questions.length > 0) {
+          state.questions = data.questions;
+          saveState();
+          showToast(`Đã tải về ${data.questions.length} câu hỏi mới nhất từ Google Drive!`);
+          render();
+        } else {
+          showToast('Chưa có bộ đề tùy chỉnh trên Drive, giữ nguyên 100 câu chuẩn.');
+        }
+      } catch (e) {
+        showToast('Không thể đọc dữ liệu từ URL này (kiểm tra quyền Anyone trên GAS).');
+      }
+    }
+
+    function importQuestionsFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const list = Array.isArray(parsed) ? parsed : (parsed.questions || []);
+          if (!list.length) throw new Error('Empty');
+          state.questions = list;
+          saveState();
+          showToast(`Đã nạp thành công ${list.length} câu hỏi từ tệp JSON!`);
+          render();
+        } catch (err) {
+          showToast('Tệp JSON không đúng định dạng kho câu hỏi!');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function downloadFile(filename, content, mimeType = 'text/plain;charset=utf-8') {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportNetlifyBundle() {
+      const netlifyToml = `[build]
+  publish = "."
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+`;
+      downloadFile('netlify.toml', netlifyToml);
+      setTimeout(() => {
+        const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        downloadFile('index.html', fullHtml, 'text/html;charset=utf-8');
+      }, 400);
+      showToast('Đang tải xuống index.html & netlify.toml sẵn sàng lên GitHub/Netlify!');
+    }
+
+    function render() {
+      const main = document.getElementById('mainView');
+      const backBtn = document.getElementById('btnHeaderBack');
+      const titleEl = document.getElementById('headerTitle');
+      const nav = document.getElementById('bottomNav');
+      const timerEl = document.getElementById('headerTimer');
+      const userBadge = document.getElementById('headerUserBadge');
+
+      main.classList.remove('pure-white');
+
+      if (state.screen === 'quiz') {
+        backBtn.style.display = 'flex';
+        nav.style.display = 'none';
+        titleEl.textContent = state.quizSession.title;
+        if (state.quizConfig.useTimer) {
+          timerEl.style.display = 'block';
+          userBadge.style.display = 'none';
+          updateTimerUI();
+        } else {
+          timerEl.style.display = 'none';
+          userBadge.style.display = 'flex';
+        }
+        main.innerHTML = renderQuizScreen();
+        return;
+      }
+
+      timerEl.style.display = 'none';
+      userBadge.style.display = 'flex';
+
+      if (state.screen === 'result') {
+        backBtn.style.display = 'flex';
+        nav.style.display = 'none';
+        titleEl.textContent = 'Kết quả bài thi';
+        main.classList.add('pure-white');
+        main.innerHTML = renderResultScreen();
+        return;
+      }
+
+      if (state.screen === 'review') {
+        backBtn.style.display = 'flex';
+        nav.style.display = 'none';
+        titleEl.textContent = 'Xem lại bài làm';
+        main.innerHTML = renderReviewScreen();
+        return;
+      }
+
+      backBtn.style.display = 'none';
+      nav.style.display = 'grid';
+
+      if (state.tab === 'home') {
+        titleEl.textContent = 'Nghị quyết Đại hội XIV';
+        main.innerHTML = renderHomeTab();
+      } else if (state.tab === 'reader') {
+        titleEl.textContent = 'Toàn văn Văn kiện XIV';
+        main.innerHTML = renderReaderTab();
+      } else if (state.tab === 'patterns') {
+        titleEl.textContent = 'Mẹo Pattern & Ghi nhớ';
+        main.innerHTML = renderPatternsTab();
+      } else if (state.tab === 'mistakes') {
+        titleEl.textContent = 'Phổ điểm & Câu hay sai';
+        main.innerHTML = renderMistakesTab();
+      } else if (state.tab === 'admin') {
+        titleEl.textContent = 'Quản trị & Đồng bộ';
+        main.innerHTML = renderAdminTab();
+      }
+    }
+
+    function renderHomeTab() {
+      const topics = [...new Set(state.questions.map(q => q.topic))];
+      const totalDone = state.history.length;
+      const avgScore = totalDone
+        ? (state.history.reduce((s, h) => s + parseFloat(h.percent), 0) / totalDone).toFixed(1) + '%'
+        : '0%';
+
+      return `
+        <div class="hero-banner">
+          <div class="hero-badge">★ VĂN KIỆN ĐẠI HỘI XIV • PWA PRO v4</div>
+          <h1 class="hero-title">Trắc nghiệm Toàn văn Nghị quyết Đại hội XIV</h1>
+          <p class="hero-sub">${state.questions.length} câu hỏi chuyên sâu bao phủ 7 phần Nghị quyết, tích hợp bộ đếm giờ, trộn đáp án, Flashcard tra cứu và đồng bộ Drive.</p>
+          <div class="stats-row">
+            <div class="stat-box">
+              <div class="stat-val">${state.questions.length}</div>
+              <div class="stat-lbl">Câu chuyên sâu</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val">${totalDone}</div>
+              <div class="stat-lbl">Lượt hoàn thành</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val">${avgScore}</div>
+              <div class="stat-lbl">Điểm trung bình</div>
+            </div>
+          </div>
+        </div>
+
+        ${renderSmartCoachCard()}
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+          <button class="btn-sm" style="padding:11px 10px;background:var(--red-light);color:var(--red-primary);border:1px solid var(--red-border);font-weight:700;" onclick="startMistakeQuiz()">
+            🎯 Ôn câu hay sai (${Object.values(state.mistakes).filter(m => m.wrong > 0).length})
+          </button>
+          <button class="btn-sm" style="padding:11px 10px;background:var(--surface);color:var(--text-main);border:1px solid var(--border);font-weight:700;" onclick="openFlashcardModal()">
+            🔍 Tra cứu &amp; Flashcard
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="section-title">
+            <span>Thông tin thí sinh & Chế độ thi</span>
+            <span style="font-size:11px;color:var(--red-primary);">Bản nâng cấp v3</span>
+          </div>
+
+          <div class="input-group">
+            <label class="input-label">Họ và tên thí sinh</label>
+            <input type="text" class="form-control" value="${state.currentUser.name}"
+              onchange="state.currentUser.name=this.value;updateHeaderUser();saveState();"
+              placeholder="Nhập họ tên thí sinh..." />
+          </div>
+
+          <div class="input-group">
+            <label class="input-label">Đơn vị / Chi bộ (hiển thị trên phiếu kết quả)</label>
+            <input type="text" class="form-control" value="${state.currentUser.unit || ''}"
+              onchange="state.currentUser.unit=this.value;saveState();"
+              placeholder="Ví dụ: Chi bộ Tòa soạn..." />
+          </div>
+
+          <div class="input-group">
+            <label class="input-label">Số lượng câu hỏi mỗi lượt thi</label>
+            <div class="chip-grid">
+              ${[10, 20, 50, 100].map(n => `
+                <button class="chip-btn ${state.quizConfig.count === n ? 'selected' : ''}"
+                  onclick="state.quizConfig.count=${n};render();">${n} câu</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="switch-row" style="border-top:1px solid var(--border);padding-top:8px;">
+            <div>
+              <div style="font-size:12.5px;font-weight:700;">Giải thích đúng/sai tức thì</div>
+              <div style="font-size:11px;color:var(--text-muted);">Hiển thị căn cứ văn kiện ngay sau khi chọn</div>
+            </div>
+            <input type="checkbox" style="width:18px;height:18px;accent-color:#B91C1C;"
+              ${state.quizConfig.instantExplain ? 'checked' : ''}
+              onchange="state.quizConfig.instantExplain=this.checked;render();" />
+          </div>
+
+          <div class="switch-row">
+            <div>
+              <div style="font-size:12.5px;font-weight:700;">Trộn ngẫu nhiên đáp án A-B-C-D</div>
+              <div style="font-size:11px;color:var(--text-muted);">Chống học vẹt vị trí đáp án mỗi lần thi</div>
+            </div>
+            <input type="checkbox" style="width:18px;height:18px;accent-color:#B91C1C;"
+              ${state.quizConfig.shuffleOptions ? 'checked' : ''}
+              onchange="state.quizConfig.shuffleOptions=this.checked;render();" />
+          </div>
+
+          <div class="switch-row" style="margin-bottom:10px;">
+            <div>
+              <div style="font-size:12.5px;font-weight:700;">Đồng hồ đếm ngược thi chuẩn</div>
+              <div style="font-size:11px;color:var(--text-muted);">45 giây/câu, tự động nộp bài khi hết giờ</div>
+            </div>
+            <input type="checkbox" style="width:18px;height:18px;accent-color:#B91C1C;"
+              ${state.quizConfig.useTimer ? 'checked' : ''}
+              onchange="state.quizConfig.useTimer=this.checked;render();" />
+          </div>
+
+          <button class="btn-primary" onclick="startQuiz('ALL')">
+            Bắt đầu thi tổng hợp (${Math.min(state.quizConfig.count, state.questions.length)} câu)
+          </button>
+        </div>
+
+        <div class="section-title" style="margin-top:16px;">
+          <span>Luyện chuyên sâu theo 6 Chuyên đề</span>
+        </div>
+        ${topics.map(tp => {
+          const cnt = state.questions.filter(q => q.topic === tp).length;
+          return `
+            <div class="topic-item" onclick="startQuiz('${tp.replace(/'/g, "\'")}')">
+              <div style="padding-right:10px;">
+                <div class="topic-name">${tp}</div>
+                <div class="topic-meta">Bấm để luyện trọn bộ chuyên đề</div>
+              </div>
+              <span class="topic-badge">${cnt} câu</span>
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    function renderReaderTab() {
+      const q = state.readerQuery.trim().toLowerCase();
+      const highlight = (txt) => {
+        if (!q) return txt;
+        const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        return txt.replace(new RegExp(`(${escaped})`, 'gi'), '<mark>$1</mark>');
+      };
+
+      const filtered = RESOLUTION_SECTIONS.filter(sec =>
+        !q || sec.part.toLowerCase().includes(q) || sec.text.toLowerCase().includes(q)
+      );
+
+      return `
+        <div class="card">
+          <div class="section-title">
+            <span>Tra cứu nhanh Toàn văn Nghị quyết</span>
+            <span class="topic-badge">7 Phần</span>
+          </div>
+          <input type="search" class="form-control" value="${state.readerQuery}"
+            oninput="state.readerQuery=this.value;render();"
+            placeholder="Tìm từ khóa: 8.500, chính quyền 3 cấp, Điều lệ, 200..." />
+        </div>
+
+        ${filtered.length ? filtered.map(sec => `
+          <div class="card">
+            <div style="font-size:13px;font-weight:800;color:#B91C1C;margin-bottom:8px;">
+              ${highlight(sec.part)}
+            </div>
+            <div style="font-size:13px;line-height:1.65;color:#374151;text-align:justify;">
+              ${highlight(sec.text)}
+            </div>
+          </div>
+        `).join('') : `
+          <div class="card" style="text-align:center;color:var(--text-muted);font-size:13px;">
+            Không tìm thấy đoạn văn chứa từ khóa "${state.readerQuery}".
+          </div>
+        `}
+      `;
+    }
+
+    function renderQuizScreen() {
+      const sess = state.quizSession;
+      const idx = sess.currentIndex;
+      const q = sess.questions[idx];
+      const userAns = sess.answers[idx];
+      const showExp = state.quizConfig.instantExplain && userAns !== null;
+      const pct = (((idx + 1) / sess.questions.length) * 100).toFixed(0);
+      const answeredCount = sess.answers.filter(a => a !== null).length;
+      if (!sess.flagged) sess.flagged = [];
+      const isFlagged = sess.flagged.includes(idx);
+
+      return `
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" style="width:${pct}%;"></div>
+        </div>
+
+        <div class="q-meta-row">
+          <span>Câu <strong>${idx + 1}</strong>/${sess.questions.length} • Đã làm ${answeredCount}</span>
+          <div style="display:flex;gap:5px;">
+            <button class="btn-sm" style="background:${isFlagged ? '#F59E0B' : '#FEF3C7'};color:${isFlagged ? '#FFF' : '#92400E'};border:1px solid #FDE68A;"
+              onclick="toggleFlagQuestion(${idx})">
+              ${isFlagged ? '🚩 Đã gắn cờ' : '⚑ Xem lại'}
+            </button>
+            <button class="btn-sm" style="background:#FFFBEB;color:#92400E;border:1px solid #FDE68A;"
+              onclick="toggleExcerptModal(true, '${q.topic.replace(/'/g, "\'")}')">
+              Văn kiện
+            </button>
+            <button class="btn-sm" style="background:var(--red-light);color:var(--red-primary);"
+              onclick="toggleMapModal(true)">
+              Bảng câu
+            </button>
+          </div>
+        </div>
+
+        ${sess.flagged.length ? `
+          <div class="flag-pill-bar">
+            <span style="font-size:11px;color:var(--text-muted);align-self:center;">Xem lại:</span>
+            ${sess.flagged.map(fIdx => `<button class="flag-pill" onclick="state.quizSession.currentIndex=${fIdx};render();">Câu ${fIdx + 1}</button>`).join('')}
+          </div>
+        ` : ''}
+
+        <div style="font-size:11.5px;font-weight:700;color:var(--red-primary);margin-bottom:6px;">
+          ${q.topic}
+        </div>
+
+        <div class="q-card">
+          <p class="q-text">${q.q}</p>
+        </div>
+
+        <div>
+          ${q.opts.map((opt, oIdx) => {
+            const letter = ['A', 'B', 'C', 'D'][oIdx];
+            let cls = 'opt-btn';
+            if (showExp) {
+              if (oIdx === q.ans) cls += ' correct';
+              else if (oIdx === userAns) cls += ' wrong';
+            } else if (userAns === oIdx) {
+              cls += ' selected';
+            }
+            return `
+              <button class="${cls}" onclick="selectOption(${oIdx})">
+                <span class="opt-letter">${letter}</span>
+                <span>${opt}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        ${showExp ? `
+          <div class="exp-box">
+            <div class="exp-title">
+              <span>${userAns === q.ans ? '✓ Chính xác! Phân tích căn cứ Nghị quyết:' : '✕ Chưa chính xác! Giải thích từng phương án:'}</span>
+            </div>
+            ${q.exp.map((line, eIdx) => {
+              const letter = ['A', 'B', 'C', 'D'][eIdx];
+              const isRight = eIdx === q.ans;
+              return `<div class="exp-item ${isRight ? 'is-right' : 'is-wrong'}"><strong>${letter}.</strong> ${line}</div>`;
+            }).join('')}
+          </div>
+        ` : ''}
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;">
+          <button class="btn-outline-red" ${idx === 0 ? 'disabled style="opacity:0.45;"' : ''}
+            onclick="state.quizSession.currentIndex=Math.max(0, state.quizSession.currentIndex-1);render();">
+            ← Câu trước
+          </button>
+          ${idx < sess.questions.length - 1 ? `
+            <button class="btn-primary"
+              onclick="state.quizSession.currentIndex++;render();">
+              Câu tiếp →
+            </button>
+          ` : `
+            <button class="btn-primary" onclick="submitQuiz()">
+              Nộp bài thi
+            </button>
+          `}
+        </div>
+
+        ${idx < sess.questions.length - 1 ? `
+          <div style="margin-top:10px;">
+            <button class="btn-sm" style="width:100%;padding:10px;background:#F3F4F6;color:#374151;" onclick="submitQuiz()">
+              Kết thúc & Nộp bài sớm (${answeredCount}/${sess.questions.length})
+            </button>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function renderResultScreen() {
+      const res = state.lastResult;
+      if (!res) return '';
+
+      return `
+        <div class="result-screen">
+          <div>
+            <div class="result-illustration">
+              <svg width="156" height="156" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="80" cy="84" r="56" fill="#FBF5EA"/>
+                <circle cx="134" cy="52" r="6" fill="#F3E6CE"/>
+                <circle cx="28" cy="108" r="5" fill="#F3E6CE"/>
+                <rect x="44" y="24" width="66" height="86" rx="6" fill="#F3F4F6" stroke="#E5E7EB" stroke-width="1.5"/>
+                <rect x="52" y="32" width="68" height="90" rx="6" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+                <path d="M52 108L66 122H52V108Z" fill="#9CA3AF"/>
+                <rect x="64" y="46" width="22" height="4" rx="2" fill="#D1D5DB"/>
+                <rect x="64" y="56" width="44" height="3.5" rx="1.75" fill="#E5E7EB"/>
+                <rect x="64" y="64" width="44" height="3.5" rx="1.75" fill="#E5E7EB"/>
+                <rect x="64" y="72" width="38" height="3.5" rx="1.75" fill="#E5E7EB"/>
+                <rect x="64" y="80" width="44" height="3.5" rx="1.75" fill="#E5E7EB"/>
+                <rect x="64" y="88" width="30" height="3.5" rx="1.75" fill="#E5E7EB"/>
+                <g filter="drop-shadow(0px 4px 10px rgba(0,0,0,0.12))">
+                  <rect x="92" y="96" width="40" height="40" rx="11" fill="#FFFFFF"/>
+                  <path d="M103 116.5L109.5 123L122 109.5" stroke="#22C55E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </svg>
+            </div>
+
+            <p class="result-user-line">${res.userName} đã hoàn thành bài thi</p>
+            <p class="result-score-line">Kết quả: ${res.correct}/${res.total} (${res.percent}%)</p>
+            <p class="result-time-line">
+              Thời điểm hoàn thành: ${res.timeStr}<br/>
+              ${res.dateStr}
+            </p>
+          </div>
+
+          <div class="result-actions">
+            <button class="btn-primary" onclick="state.screen='review';render();">
+              Xem lại bài làm
+            </button>
+            <button class="btn-outline-red" style="border-color:#B91C1C;background:#FEF2F2;" onclick="downloadResultCardImage()">
+              Tải ảnh Chứng nhận kết quả (HD)
+            </button>
+            <button class="btn-outline-red" onclick="switchTab('home')">
+              Quay lại danh sách
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderReviewScreen() {
+      const res = state.lastResult;
+      if (!res) return '';
+
+      return `
+        <div class="card" style="background:var(--red-light);border-color:var(--red-border);">
+          <div style="font-weight:800;color:var(--red-primary);font-size:14px;">
+            ${res.userName} • Đạt ${res.correct}/${res.total} (${res.percent}%)
+          </div>
+          <div style="font-size:12px;color:var(--text-sub);margin-top:3px;">
+            Hoàn thành lúc ${res.timeStr} ngày ${res.dateStr} (${res.durationSec}s)
+          </div>
+        </div>
+
+        ${res.questions.map((q, idx) => {
+          const uAns = res.answers[idx];
+          const isRight = uAns === q.ans;
+          return `
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <span style="font-size:12px;font-weight:800;color:${isRight ? '#16A34A' : '#DC2626'};">
+                  Câu ${idx + 1}: ${isRight ? '✓ ĐÚNG' : (uAns === null ? '• BỎ TRỐNG' : '✕ SAI')}
+                </span>
+                <span style="font-size:11px;color:var(--text-muted);">${q.topic}</span>
+              </div>
+              <div style="font-size:14px;font-weight:700;margin-bottom:10px;line-height:1.45;">${q.q}</div>
+
+              ${q.opts.map((opt, oIdx) => {
+                const letter = ['A', 'B', 'C', 'D'][oIdx];
+                let style = 'padding:8px 10px;border-radius:8px;margin-bottom:6px;font-size:13px;border:1px solid #E5E7EB;';
+                if (oIdx === q.ans) style = 'padding:8px 10px;border-radius:8px;margin-bottom:6px;font-size:13px;background:#F0FDF4;border:1.5px solid #16A34A;font-weight:600;color:#14532D;';
+                else if (oIdx === uAns) style = 'padding:8px 10px;border-radius:8px;margin-bottom:6px;font-size:13px;background:#FEF2F2;border:1.5px solid #DC2626;color:#7F1D1D;';
+                return `<div style="${style}"><strong>${letter}.</strong> ${opt}</div>`;
+              }).join('')}
+
+              <div class="exp-box">
+                <div class="exp-title">Giải thích chi tiết từng phương án:</div>
+                ${q.exp.map((line, eIdx) => {
+                  const letter = ['A', 'B', 'C', 'D'][eIdx];
+                  return `<div class="exp-item ${eIdx === q.ans ? 'is-right' : 'is-wrong'}"><strong>${letter}.</strong> ${line}</div>`;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('')}
+
+        <button class="btn-primary" onclick="switchTab('home')">Quay lại danh sách</button>
+      `;
+    }
+
+    function renderPatternsTab() {
+      return `
+        <div class="card" style="background:linear-gradient(135deg,#FEF2F2,#FFFBEB);border-color:#FECACA;">
+          <div style="font-weight:800;font-size:14.5px;color:#991B1B;margin-bottom:4px;">
+            Hệ thống hóa Pattern làm bài Nghị quyết XIV
+          </div>
+          <div style="font-size:12.5px;color:#4B5563;line-height:1.45;">
+            7 quy luật số liệu, cặp phạm trù đối xứng và từ khóa đặc trưng giúp nhận diện đáp án chuẩn xác trong 5 giây.
+          </div>
+        </div>
+
+        ${EXAM_PATTERNS.map(p => `
+          <div class="pattern-card">
+            <span class="pattern-tag">${p.tag}</span>
+            <h3 class="pattern-title">${p.title}</h3>
+            <p class="pattern-body">${p.body}</p>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    function renderMistakesTab() {
+      const totalAttempts = state.history.length;
+      const gioi = state.history.filter(h => parseFloat(h.percent) >= 90).length;
+      const kha = state.history.filter(h => parseFloat(h.percent) >= 70 && parseFloat(h.percent) < 90).length;
+      const dat = state.history.filter(h => parseFloat(h.percent) >= 50 && parseFloat(h.percent) < 70).length;
+      const chuaDat = state.history.filter(h => parseFloat(h.percent) < 50).length;
+
+      const pctOf = v => totalAttempts ? Math.round((v / totalAttempts) * 100) : 0;
+
+      const wrongList = state.questions
+        .map(q => {
+          const stat = state.mistakes[q.id] || { wrong: 0, total: 0 };
+          return { ...q, wrong: stat.wrong, total: stat.total };
+        })
+        .filter(item => item.wrong > 0)
+        .sort((a, b) => b.wrong - a.wrong);
+
+      return `
+        <div class="card">
+          <div class="section-title">
+            <span>Phổ điểm & Xếp loại (${totalAttempts} lượt thi)</span>
+          </div>
+          <div class="dist-row">
+            <span class="dist-label">Giỏi (≥90%)</span>
+            <div class="dist-track"><div class="dist-fill" style="width:${pctOf(gioi)}%;background:#16A34A;"></div></div>
+            <span class="dist-val">${gioi}</span>
+          </div>
+          <div class="dist-row">
+            <span class="dist-label">Khá (70–89%)</span>
+            <div class="dist-track"><div class="dist-fill" style="width:${pctOf(kha)}%;background:#2563EB;"></div></div>
+            <span class="dist-val">${kha}</span>
+          </div>
+          <div class="dist-row">
+            <span class="dist-label">Đạt (50–69%)</span>
+            <div class="dist-track"><div class="dist-fill" style="width:${pctOf(dat)}%;background:#F59E0B;"></div></div>
+            <span class="dist-val">${dat}</span>
+          </div>
+          <div class="dist-row" style="margin-bottom:0;">
+            <span class="dist-label">Chưa đạt (<50%)</span>
+            <div class="dist-track"><div class="dist-fill" style="width:${pctOf(chuaDat)}%;background:#DC2626;"></div></div>
+            <span class="dist-val">${chuaDat}}</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">
+            <span>Thống kê câu hay sai</span>
+            <span class="topic-badge">${wrongList.length} câu</span>
+          </div>
+          ${wrongList.length > 0 ? `
+            <button class="btn-primary" onclick="startQuiz('MISTAKES', ${JSON.stringify(wrongList).replace(/"/g, '&quot;')})">
+              Luyện lại ngay ${wrongList.length} câu hay sai
+            </button>
+          ` : `
+            <div style="text-align:center;padding:12px 8px;color:var(--text-muted);font-size:13px;">
+              Chưa có câu trả lời sai nào được ghi nhận.
+            </div>
+          `}
+        </div>
+
+        ${wrongList.map(item => {
+          const rate = Math.round((item.wrong / item.total) * 100);
+          return `
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <span style="font-size:11px;font-weight:700;color:var(--red-primary);">${item.topic}</span>
+                <span style="font-size:11.5px;font-weight:800;color:#DC2626;background:#FEF2F2;padding:2px 8px;border-radius:6px;">
+                  Sai ${item.wrong}/${item.total} lần (${rate}%)
+                </span>
+              </div>
+              <div style="font-size:13.5px;font-weight:700;margin-bottom:8px;">${item.q}</div>
+              <div style="font-size:12.5px;background:#F0FDF4;color:#14532D;padding:8px 10px;border-radius:8px;border-left:3px solid #16A34A;">
+                <strong>Đáp án đúng:</strong> ${item.opts[item.ans]}<br/>
+                <span style="font-size:12px;">${item.exp[item.ans]}</span>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    function renderAdminTab() {
+      if (!state.adminLoggedIn) {
+        return `
+          <div class="card" style="margin-top:8px;">
+            <div style="text-align:center;margin-bottom:14px;">
+              <div style="width:48px;height:48px;border-radius:14px;background:var(--red-light);color:var(--red-primary);display:inline-flex;align-items:center;justify-content:center;margin-bottom:8px;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              </div>
+              <h3 style="margin:0;font-size:16px;">Đăng nhập Quản trị viên</h3>
+              <p style="font-size:12px;color:var(--text-muted);margin:4px 0 0 0;">Quản lý 100 câu hỏi, phân quyền, Google Drive & Sheets</p>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label">Tài khoản quản trị</label>
+              <input id="adminUserInp" type="text" class="form-control" placeholder="Nhập tài khoản quản trị..." autocomplete="username" />
+            </div>
+            <div class="input-group">
+              <label class="input-label">Mật khẩu</label>
+              <input id="adminPassInp" type="password" class="form-control" placeholder="Nhập mật khẩu quản trị..." autocomplete="current-password" />
+            </div>
+            <button class="btn-primary" onclick="handleAdminLogin()">Đăng nhập hệ thống</button>
+          </div>
+        `;
+      }
+
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span style="font-size:12.5px;font-weight:700;color:#16A34A;">● Đã xác thực Admin</span>
+          <button class="btn-sm" style="background:#FEE2E2;color:#B91C1C;" onclick="state.adminLoggedIn=false;render();">Đăng xuất</button>
+        </div>
+
+        <div class="chip-grid" style="grid-template-columns:repeat(4,1fr);">
+          <button class="chip-btn ${state.adminSubTab==='questions'?'selected':''}" onclick="state.adminSubTab='questions';render();">Kho đề</button>
+          <button class="chip-btn ${state.adminSubTab==='users'?'selected':''}" onclick="state.adminSubTab='users';render();">Phân quyền</button>
+          <button class="chip-btn ${state.adminSubTab==='drive'?'selected':''}" onclick="state.adminSubTab='drive';render();">Drive/Sheet</button>
+          <button class="chip-btn ${state.adminSubTab==='deploy'?'selected':''}" onclick="state.adminSubTab='deploy';render();">Publish</button>
+        </div>
+
+        ${state.adminSubTab === 'questions' ? renderAdminQuestions() : ''}
+        ${state.adminSubTab === 'users' ? renderAdminUsers() : ''}
+        ${state.adminSubTab === 'drive' ? renderAdminDrive() : ''}
+        ${state.adminSubTab === 'deploy' ? renderAdminDeploy() : ''}
+      `;
+    }
+
+    function handleAdminLogin() {
+      const u = document.getElementById('adminUserInp').value.trim();
+      const p = document.getElementById('adminPassInp').value.trim();
+      const validUsers = ['34c83614', '84a79aca'];
+      const storedPassHash = localStorage.getItem('nq14_admin_pass_hash') || 'c6358551';
+      if (validUsers.includes(hashStr(u)) && hashStr(p) === storedPassHash) {
+        state.adminLoggedIn = true;
+        showToast('Đăng nhập quyền Quản trị viên thành công!');
+        render();
+      } else {
+        showToast('Sai tài khoản hoặc mật khẩu quản trị.');
+      }
+    }
+
+    function renderAdminQuestions() {
+      return `
+        <div class="card">
+          <div class="section-title"><span>Đổi mật khẩu quản trị</span></div>
+          <div style="display:flex;gap:8px;">
+            <input id="newAdminPassInp" type="password" class="form-control" placeholder="Nhập mật khẩu mới (>= 6 ký tự)..." />
+            <button class="btn-sm" style="background:var(--red-primary);color:#FFF;white-space:nowrap;padding:0 14px;" onclick="changeAdminPassword()">Lưu</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title"><span>Nhập / Xuất dữ liệu (JSON &amp; Excel CSV)</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+            <button class="btn-sm" style="padding:10px;background:#FEF2F2;color:#B91C1C;border:1px solid #FECACA;"
+              onclick="downloadFile('KhoCauHoi_NQ14.json', JSON.stringify(state.questions, null, 2), 'application/json')">
+              ↓ Xuất bộ đề JSON
+            </button>
+            <label class="btn-sm" style="padding:10px;background:#F3F4F6;color:#1F2937;text-align:center;cursor:pointer;">
+              ↑ Nạp bộ đề JSON
+              <input type="file" accept=".json" style="display:none;" onchange="importQuestionsFile(event)" />
+            </label>
+          </div>
+          <button class="btn-sm" style="width:100%;padding:10px;background:#F0FDF4;color:#15803D;border:1px solid #BBF7D0;font-weight:700;"
+            onclick="exportHistoryCSV()">
+            📊 Xuất báo cáo kết quả thi ra Excel (.CSV)
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="section-title"><span>Thêm câu hỏi mới vào kho đề</span></div>
+          <div class="input-group">
+            <label class="input-label">Chuyên đề</label>
+            <select id="newQTopic" class="form-control">
+              <option>1. Nhiệm kỳ XIII & 40 năm Đổi mới</option>
+              <option>2. Quan điểm chỉ đạo & Mục tiêu</option>
+              <option>3. Hệ thống chỉ tiêu 2026 - 2030</option>
+              <option>4. 12 Định hướng phát triển</option>
+              <option>5. Nhiệm vụ trọng tâm & Đột phá chiến lược</option>
+              <option>6. Điều lệ Đảng & BCH Trung ương XIV</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <textarea id="newQText" class="form-control" rows="2" placeholder="Nhập nội dung câu hỏi trắc nghiệm..."></textarea>
+          </div>
+          <div class="input-group">
+            <input id="newOpt0" class="form-control" style="margin-bottom:6px;" placeholder="Phương án A" />
+            <input id="newOpt1" class="form-control" style="margin-bottom:6px;" placeholder="Phương án B" />
+            <input id="newOpt2" class="form-control" style="margin-bottom:6px;" placeholder="Phương án C" />
+            <input id="newOpt3" class="form-control" placeholder="Phương án D" />
+          </div>
+          <div class="input-group">
+            <select id="newQAns" class="form-control">
+              <option value="0">Đáp án đúng: Phương án A</option>
+              <option value="1">Đáp án đúng: Phương án B</option>
+              <option value="2">Đáp án đúng: Phương án C</option>
+              <option value="3">Đáp án đúng: Phương án D</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <textarea id="newQExp" class="form-control" rows="2" placeholder="Giải thích căn cứ Nghị quyết..."></textarea>
+          </div>
+          <button class="btn-primary" onclick="addNewQuestion()">+ Lưu câu hỏi mới</button>
+        </div>
+
+        <div class="section-title">
+          <span>Kho câu hỏi (${state.questions.length} câu)</span>
+          <button class="btn-sm" style="background:#F3F4F6;" onclick="if(confirm('Khôi phục bộ câu hỏi gốc?')){state.questions=[...DEFAULT_QUESTIONS];saveState();render();}">Khôi phục gốc</button>
+        </div>
+
+        <div style="display:flex;gap:6px;margin-bottom:10px;">
+          <input id="adminQSearch" type="text" class="form-control" value="${escapeHtml(state.adminQFilter || '')}"
+            placeholder="Tìm câu hỏi theo từ khóa hoặc ID..."
+            oninput="state.adminQFilter=this.value;render();" />
+        </div>
+
+        ${state.questions.filter(q => {
+          const kw = (state.adminQFilter || '').trim().toLowerCase();
+          if (!kw) return true;
+          return String(q.id).includes(kw) || q.q.toLowerCase().includes(kw) || (q.topic || '').toLowerCase().includes(kw);
+        }).slice(0, 30).map(q => `
+          <div class="card" style="padding:11px;">
+            <div style="display:flex;justify-content:space-between;gap:6px;">
+              <strong style="font-size:12.5px;">#${escapeHtml(q.id)}. ${escapeHtml(q.q)}</strong>
+              <div style="display:flex;gap:4px;flex-shrink:0;">
+                <button class="btn-sm" style="background:#EFF6FF;color:#1D4ED8;height:fit-content;" onclick="editQuestionPrompt(${Number(q.id)})">Sửa</button>
+                <button class="btn-sm" style="background:#FEE2E2;color:#B91C1C;height:fit-content;" onclick="deleteQuestion(${Number(q.id)})">Xóa</button>
+              </div>
+            </div>
+            <div style="font-size:11.5px;color:#16A34A;margin-top:4px;">✓ ${escapeHtml(q.opts[q.ans])}</div>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    function addNewQuestion() {
+      const topic = document.getElementById('newQTopic').value;
+      const q = document.getElementById('newQText').value.trim();
+      const opts = [0,1,2,3].map(i => document.getElementById('newOpt' + i).value.trim());
+      const ans = parseInt(document.getElementById('newQAns').value, 10);
+      const expText = document.getElementById('newQExp').value.trim() || 'Căn cứ toàn văn Nghị quyết Đại hội XIV của Đảng.';
+
+      if (!q || opts.some(o => !o)) {
+        showToast('Vui lòng nhập đầy đủ câu hỏi và 4 phương án!');
+        return;
+      }
+
+      const exp = opts.map((_, i) => i === ans ? `ĐÚNG: ${expText}` : 'SAI: Không đúng với quy định trong Nghị quyết Đại hội XIV.');
+      const newId = state.questions.reduce((m, item) => Math.max(m, item.id), 0) + 1;
+
+      state.questions.unshift({ id: newId, topic, q, opts, ans, exp });
+      saveState();
+      showToast('Đã thêm câu hỏi #' + newId + ' vào ngân hàng đề!');
+      render();
+    }
+
+    function deleteQuestion(id) {
+      state.questions = state.questions.filter(q => q.id !== id);
+      saveState();
+      showToast('Đã xóa câu hỏi #' + id);
+      render();
+    }
+
+    function renderAdminUsers() {
+      return `
+        <div class="card">
+          <div class="section-title"><span>Cấp quyền người dùng</span></div>
+          <div class="input-group">
+            <input id="newUserName" class="form-control" style="margin-bottom:6px;" placeholder="Họ và tên thành viên" />
+            <input id="newUserUnit" class="form-control" style="margin-bottom:6px;" placeholder="Đơn vị / Chi bộ" />
+            <input id="newUserEmail" class="form-control" style="margin-bottom:6px;" placeholder="Email Google" />
+            <select id="newUserRole" class="form-control">
+              <option value="member">Thí sinh (Member)</option>
+              <option value="editor">Biên tập viên đề thi (Editor)</option>
+              <option value="admin">Quản trị viên (Admin)</option>
+            </select>
+          </div>
+          <button class="btn-primary" onclick="addUserRole()">+ Cấp quyền tài khoản</button>
+        </div>
+
+        ${state.users.map((u, idx) => `
+          <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div style="font-weight:700;font-size:13.5px;">${escapeHtml(u.name)}</div>
+              <div style="font-size:11.5px;color:var(--text-muted);">${u.unit ? escapeHtml(u.unit) + ' • ' : ''}${escapeHtml(u.email)}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span class="badge-role role-${escapeHtml(u.role)}">${escapeHtml(u.role).toUpperCase()}</span>
+              <button class="btn-sm" style="background:#F3F4F6;" onclick="selectAdminUser(${idx})">Chọn</button>
+            </div>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    function selectAdminUser(idx) {
+      const u = state.users[idx];
+      if (!u) return;
+      state.currentUser = { ...u };
+      updateHeaderUser();
+      saveState();
+      showToast('Đã chuyển sang tài khoản ' + u.name);
+    }
+
+    function addUserRole() {
+      const name = document.getElementById('newUserName').value.trim();
+      const unit = document.getElementById('newUserUnit').value.trim();
+      const email = document.getElementById('newUserEmail').value.trim();
+      const role = document.getElementById('newUserRole').value;
+      if (!name || !email) {
+        showToast('Vui lòng nhập tên và email!');
+        return;
+      }
+      state.users.push({ id: Date.now(), name, unit, email, role });
+      saveState();
+      showToast('Đã cấp quyền ' + role.toUpperCase() + ' cho ' + name);
+      render();
+    }
+
+    function renderAdminDrive() {
+      return `
+        <div class="card">
+          <div class="section-title">
+            <span>Đồng bộ 2 chiều Drive & Google Sheets</span>
+            <span class="topic-badge">Cloud Sync</span>
+          </div>
+          <div class="input-group">
+            <label class="input-label">Tài khoản Google Drive đích</label>
+            <input type="email" class="form-control" value="${state.driveConfig.ownerEmail}"
+              onchange="state.driveConfig.ownerEmail=this.value;saveState();" />
+          </div>
+          <div class="input-group">
+            <label class="input-label">Google Apps Script Web App URL</label>
+            <input type="url" class="form-control" value="${state.driveConfig.webhookUrl}"
+              placeholder="https://script.google.com/macros/s/.../exec"
+              onchange="state.driveConfig.webhookUrl=this.value;saveState();" />
+          </div>
+          <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:12px;">
+            Trạng thái gần nhất: <strong>${state.driveConfig.lastSync}</strong>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button class="btn-primary" style="font-size:13px;padding:11px 8px;" onclick="syncToGoogleDrive(false)">
+              ↑ Đẩy lên Drive/Sheet
+            </button>
+            <button class="btn-outline-red" style="font-size:13px;padding:11px 8px;" onclick="pullQuestionsFromDrive()">
+              ↓ Tải đề từ Drive
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title"><span>Mã Google Apps Script (Drive JSON + Google Sheets)</span></div>
+          <p style="font-size:12px;color:var(--text-sub);margin:0 0 8px 0;">
+            Đăng nhập <strong>${state.driveConfig.ownerEmail}</strong> tại <em>script.google.com</em>, dán mã sau và Deploy Web App (Anyone) để tự động lưu file JSON vào Drive <code>NQ14_Quiz_Data</code> và ghi từng lượt thi vào bảng tính <code>KetQua_Thi_NQ14</code>:
+          </p>
+          <textarea class="form-control" rows="9" readonly style="font-family:monospace;font-size:10.5px;background:#F9FAFB;">function doPost(e) {
+  var data = JSON.parse(e.postData.contents);
+  var folder = getOrCreateFolder_("NQ14_Quiz_Data");
+  var fileName = "NQ14_Sync_" + new Date().toISOString().replace(/[:.]/g, "-") + ".json";
+  folder.createFile(fileName, e.postData.contents, MimeType.JSON);
+  folder.createFile("NQ14_Latest_Bank.json", JSON.stringify(data.questions), MimeType.JSON);
+
+  if (data.latestResult) {
+    var ss = getOrCreateSheet_(folder, "KetQua_Thi_NQ14");
+    var r = data.latestResult;
+    ss.appendRow([r.dateStr + " " + r.timeStr, r.userName, r.userUnit || "", r.title, r.correct, r.total, r.percent + "%", r.durationSec + "s", (r.wrongIds || []).join(",")]);
+  }
+  return ContentService.createTextOutput(JSON.stringify({status: "ok"})).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  var folder = getOrCreateFolder_("NQ14_Quiz_Data");
+  var files = folder.getFilesByName("NQ14_Latest_Bank.json");
+  var questions = files.hasNext() ? JSON.parse(files.next().getBlob().getDataAsString()) : [];
+  return ContentService.createTextOutput(JSON.stringify({questions: questions})).setMimeType(ContentService.MimeType.JSON);
+}
+
+function getOrCreateFolder_(name) {
+  var it = DriveApp.getFoldersByName(name);
+  return it.hasNext() ? it.next() : DriveApp.createFolder(name);
+}
+
+function getOrCreateSheet_(folder, name) {
+  var files = folder.getFilesByName(name);
+  if (files.hasNext()) return SpreadsheetApp.open(files.next()).getActiveSheet();
+  var ss = SpreadsheetApp.create(name);
+  DriveApp.getFileById(ss.getId()).moveTo(folder);
+  var sheet = ss.getActiveSheet();
+  sheet.appendRow(["Thời gian", "Họ và tên", "Đơn vị", "Chuyên đề", "Số câu đúng", "Tổng câu", "Tỷ lệ %", "Thời lượng", "ID câu sai"]);
+  return sheet;
+}</textarea>
+        </div>
+      `;
+    }
+
+    function renderAdminDeploy() {
+      return `
+        <div class="card">
+          <div class="section-title"><span>Đóng gói xuất bản PWA (GitHub & Netlify)</span></div>
+          <p style="font-size:12.5px;color:var(--text-sub);line-height:1.5;margin:0 0 12px 0;">
+            Gói xuất bản v3 tích hợp đầy đủ <strong>PWA (cài đặt lên màn hình chính iPhone/Android)</strong>, hỗ trợ chạy ngoại tuyến và tối ưu tốc độ trên Netlify.
+          </p>
+          <button class="btn-primary" onclick="exportNetlifyBundle()">
+            Tải gói xuất bản (index.html + netlify.toml)
+          </button>
+        </div>
+      `;
+    }
+
+    function toggleDarkMode() {
+      const isDark = document.body.classList.toggle('dark-mode');
+      localStorage.setItem('nq14_dark_mode', isDark ? '1' : '0');
+      const btn = document.getElementById('btnDarkMode');
+      if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+    }
+
+    function startMistakeQuiz() {
+      const wrongQs = state.questions.filter(q => state.mistakes[q.id] && state.mistakes[q.id].wrong > 0);
+      if (!wrongQs.length) {
+        showToast('Bạn chưa có câu trả lời sai nào. Hãy làm bài thi trước!');
+        return;
+      }
+      startQuiz('Ôn tập câu hay sai', wrongQs);
+    }
+
+    function openFlashcardModal() {
+      const modal = document.getElementById('flashcardModal');
+      if (!modal) return;
+      modal.classList.add('open');
+      renderFlashcardList();
+      const inp = document.getElementById('flashcardSearchInp');
+      if (inp) setTimeout(() => inp.focus(), 50);
+    }
+
+    function closeFlashcardModal() {
+      const modal = document.getElementById('flashcardModal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    function renderFlashcardList() {
+      const container = document.getElementById('flashcardList');
+      const inp = document.getElementById('flashcardSearchInp');
+      if (!container) return;
+      const kw = (inp ? inp.value : '').trim().toLowerCase();
+      const list = state.questions.filter(q => {
+        if (!kw) return true;
+        return q.q.toLowerCase().includes(kw) ||
+          (q.topic || '').toLowerCase().includes(kw) ||
+          q.opts.some(o => o.toLowerCase().includes(kw));
+      }).slice(0, 40);
+
+      if (!list.length) {
+        container.innerHTML = '<div style="text-align:center;color:var(--text-muted);padding:20px;font-size:13px;">Không tìm thấy câu hỏi phù hợp.</div>';
+        return;
+      }
+
+      container.innerHTML = list.map(q => `
+        <div class="flashcard-item" onclick="this.classList.toggle('flipped')">
+          <div style="font-size:11px;color:var(--red-primary);font-weight:700;margin-bottom:4px;">#${escapeHtml(q.id)} • ${escapeHtml(q.topic)}</div>
+          <div style="font-size:13px;font-weight:600;line-height:1.45;">${escapeHtml(q.q)}</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:6px;">Chạm để lật xem đáp án &amp; giải thích</div>
+          <div class="flashcard-answer">
+            <div><strong>Đáp án đúng:</strong> ${escapeHtml(q.opts[q.ans])}</div>
+            ${q.exp && q.exp[q.ans] ? `<div style="margin-top:4px;color:var(--text-sub);">${escapeHtml(q.exp[q.ans])}</div>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function changeAdminPassword() {
+      const inp = document.getElementById('newAdminPassInp');
+      const val = inp ? inp.value.trim() : '';
+      if (val.length < 6) {
+        showToast('Mật khẩu mới cần ít nhất 6 ký tự!');
+        return;
+      }
+      localStorage.setItem('nq14_admin_pass_hash', hashStr(val));
+      inp.value = '';
+      showToast('Đã cập nhật mật khẩu quản trị thành công!');
+    }
+
+    function editQuestionPrompt(id) {
+      const q = state.questions.find(item => item.id === id);
+      if (!q) return;
+      const newText = prompt('Sửa nội dung câu hỏi #' + id + ':', q.q);
+      if (newText === null) return;
+      const trimmed = newText.trim();
+      if (!trimmed) {
+        showToast('Nội dung câu hỏi không được để trống!');
+        return;
+      }
+      q.q = trimmed;
+      const newAnsText = prompt('Sửa đáp án đúng hiện tại:', q.opts[q.ans]);
+      if (newAnsText !== null && newAnsText.trim()) {
+        q.opts[q.ans] = newAnsText.trim();
+      }
+      saveState();
+      showToast('Đã cập nhật câu hỏi #' + id);
+      render();
+    }
+
+    function exportHistoryCSV() {
+      if (!state.history.length) {
+        showToast('Chưa có lịch sử làm bài để xuất báo cáo!');
+        return;
+      }
+      const csvCell = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+      const header = ['Ngày', 'Giờ', 'Họ và tên', 'Đơn vị', 'Chuyên đề', 'Số câu đúng', 'Tổng câu', 'Tỷ lệ (%)', 'Thời lượng (giây)'];
+      const rows = state.history.map(h => [
+        h.dateStr, h.timeStr, h.userName, h.userUnit, h.title, h.correct, h.total, h.percent, h.durationSec
+      ].map(csvCell).join(','));
+      const csvContent = '\uFEFF' + [header.map(csvCell).join(','), ...rows].join('\r\n');
+      downloadFile('BaoCao_KetQua_NQ14.csv', csvContent, 'text/csv;charset=utf-8;');
+      showToast('Đã tải xuống báo cáo CSV!');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!state.quizSession) return;
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      const key = e.key.toLowerCase();
+      const map = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+      if (key in map) {
+        e.preventDefault();
+        selectOption(map[key]);
+      } else if (e.key === 'Enter' || e.key === 'ArrowRight') {
+        const sess = state.quizSession;
+        if (sess.currentIndex < sess.questions.length - 1) {
+          e.preventDefault();
+          sess.currentIndex++;
+          render();
+        }
+      } else if (e.key === 'ArrowLeft') {
+        const sess = state.quizSession;
+        if (sess.currentIndex > 0) {
+          e.preventDefault();
+          sess.currentIndex--;
+          render();
+        }
+      }
+    });
+
+    if (localStorage.getItem('nq14_dark_mode') === '1') {
+      document.body.classList.add('dark-mode');
+      const btn = document.getElementById('btnDarkMode');
+      if (btn) btn.textContent = '☀️';
+    }
+
+    function toggleFlagQuestion(idx) {
+      const sess = state.quizSession;
+      if (!sess) return;
+      if (!sess.flagged) sess.flagged = [];
+      const pos = sess.flagged.indexOf(idx);
+      if (pos >= 0) {
+        sess.flagged.splice(pos, 1);
+      } else {
+        sess.flagged.push(idx);
+        sess.flagged.sort((a, b) => a - b);
+      }
+      render();
+    }
+
+    function renderSmartCoachCard() {
+      const topicErrors = {};
+      state.questions.forEach(q => {
+        const m = state.mistakes[q.id];
+        if (m && m.wrong > 0) {
+          topicErrors[q.topic] = (topicErrors[q.topic] || 0) + m.wrong;
+        }
+      });
+      const sorted = Object.entries(topicErrors).sort((a, b) => b[1] - a[1]);
+      if (sorted.length > 0) {
+        const [weakTopic, errCount] = sorted[0];
+        const safeTopic = weakTopic.replace(/'/g, "\\'");
+        return `
+          <div class="coach-card">
+            <div style="flex:1;">
+              <div style="font-size:11px;font-weight:800;color:#1D4ED8;text-transform:uppercase;">💡 Gợi ý ôn tập thông minh</div>
+              <div style="font-size:12.5px;color:var(--text-main);margin-top:2px;line-height:1.4;">
+                Chuyên đề cần củng cố nhất: <strong>${escapeHtml(weakTopic)}</strong> (${errCount} lượt sai).
+              </div>
+            </div>
+            <button class="btn-sm" style="background:#1D4ED8;color:#FFF;white-space:nowrap;padding:8px 10px;"
+              onclick="startQuiz('${safeTopic}')">Luyện ngay</button>
+          </div>
+        `;
+      }
+      return `
+        <div class="coach-card">
+          <div style="flex:1;">
+            <div style="font-size:11px;font-weight:800;color:#15803D;text-transform:uppercase;">💡 Gợi ý khởi động thông minh</div>
+            <div style="font-size:12.5px;color:var(--text-main);margin-top:2px;line-height:1.4;">
+              Hãy thử đề nhanh 10 câu để hệ thống tự động phân tích chuyên đề mạnh/yếu của bạn.
+            </div>
+          </div>
+          <button class="btn-sm" style="background:#15803D;color:#FFF;white-space:nowrap;padding:8px 10px;"
+            onclick="state.quizConfig.count=10;startQuiz('ALL')">Thi 10 câu</button>
+        </div>
+      `;
+    }
+
+    function applyFontScale(level) {
+      document.body.classList.remove('font-lg', 'font-xl');
+      if (level === 1) document.body.classList.add('font-lg');
+      if (level === 2) document.body.classList.add('font-xl');
+      const btn = document.getElementById('btnFontScale');
+      if (btn) btn.textContent = level === 0 ? 'A' : (level === 1 ? 'A+' : 'A++');
+    }
+
+    function cycleFontScale() {
+      const cur = parseInt(localStorage.getItem('nq14_font_scale') || '0', 10);
+      const next = (cur + 1) % 3;
+      localStorage.setItem('nq14_font_scale', String(next));
+      applyFontScale(next);
+      showToast(next === 0 ? 'Cỡ chữ: Chuẩn' : (next === 1 ? 'Cỡ chữ: Lớn' : 'Cỡ chữ: Rất lớn'));
+    }
+
+    applyFontScale(parseInt(localStorage.getItem('nq14_font_scale') || '0', 10));
+
+    initApp();
+  </script>
+</body>
+</html>
