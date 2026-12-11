@@ -978,7 +978,7 @@
       mistakes: {},
       history: [],
       users: [],
-      currentUser: { name: 'Huỳnh Hồ Hoành Sơn', unit: 'Báo Thanh Niên', role: 'member', email: '' },
+      currentUser: { name: '', unit: '', role: 'member', email: '' },
       adminLoggedIn: false,
       driveConfig: {
         ownerEmail: 'topxtmtk21@gmail.com',
@@ -1011,9 +1011,7 @@
 
       const savedU = localStorage.getItem(STORAGE_KEYS.USERS);
       state.users = savedU ? JSON.parse(savedU) : [
-        { id: 1, name: 'Quản trị viên Hệ thống', unit: 'Ban Tổ chức', email: 'topxtmtk21@gmail.com', role: 'admin' },
-        { id: 2, name: 'Huỳnh Hồ Hoành Sơn', unit: 'Báo Thanh Niên', email: 'hoanhson@thanhnien.vn', role: 'editor' },
-        { id: 3, name: 'Nguyễn Trần Duy', unit: 'Báo Thanh Niên', email: 'tranduyn@thanhnien.vn', role: 'admin' }
+        { id: 1, name: 'Quản trị viên Hệ thống', unit: 'Ban Tổ chức', email: 'topxtmtk21@gmail.com', role: 'admin' }
       ];
 
       const savedCU = localStorage.getItem(STORAGE_KEYS.CURRENT_USER);
